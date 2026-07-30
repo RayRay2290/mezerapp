@@ -1,1650 +1,2291 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Design Shark · Tools</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    
+    <title>Design Shark International · The Infrastructure Behind African Fashion</title>
+    <meta name="description" content="We build the systems, technology, and production capacity that transform fashion creativity into real businesses, real jobs, and global competitiveness.">
+    <meta name="keywords" content="African fashion infrastructure, fashion technology, AI measurement, smart manufacturing, fashion education, garment factory Nigeria, 3D body scanning">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦈</text></svg>">
+    
+    <!-- Fonts: DM Sans for headings, Inter for body -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js">
-    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* ============================================================
-           DESIGN SHARK TOOLS — Unified Design System
-           ============================================================ */
-        :root {
-            /* Colors */
-            --color-bg: #f8f8f8;
-            --color-surface: #ffffff;
-            --color-text: #1a1a1a;
-            --color-text-soft: #888888;
-            --color-accent: #0a1628;
-            --color-accent-hover: #1a2a4a;
-            --color-border: #e0e0e0;
-            --color-border-light: rgba(0, 0, 0, 0.04);
-            --color-success: #16a34a;
-            --color-warning: #f59e0b;
-            --color-danger: #dc2626;
-            --color-info: #3b82f6;
-            --color-gold: #d4a373;
-
-            /* Typography — 7-step scale */
-            --text-3xs: 0.45rem;
-            --text-2xs: 0.5rem;
-            --text-xs: 0.6rem;
-            --text-sm: 0.7rem;
-            --text-base: 0.82rem;
-            --text-md: 0.95rem;
-            --text-lg: 1.1rem;
-            --text-xl: 1.6rem;
-            --text-2xl: 2rem;
-
-            --leading-tight: 1.1;
-            --leading-normal: 1.5;
-            --leading-relaxed: 1.7;
-
-            --track-tight: -0.01em;
-            --track-normal: 0.02em;
-            --track-wide: 0.05em;
-            --track-wider: 0.08em;
-
-            --font-heading: 'DM Sans', system-ui, sans-serif;
-            --font-body: 'Inter', system-ui, sans-serif;
-
-            /* Spacing — 7-step scale */
-            --space-2xs: 0.2rem;
-            --space-xs: 0.4rem;
-            --space-sm: 0.6rem;
-            --space-md: 0.8rem;
-            --space-lg: 1.2rem;
-            --space-xl: 1.6rem;
-            --space-2xl: 2.4rem;
-
-            /* Radii */
-            --radius-sm: 6px;
-            --radius-md: 10px;
-            --radius-lg: 16px;
-            --radius-pill: 9999px;
-
-            /* Shadows */
-            --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.04);
-            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.05);
-            --shadow-md: 0 8px 40px rgba(0, 0, 0, 0.07);
-            --shadow-lg: 0 16px 60px rgba(0, 0, 0, 0.1);
-
-            /* Duration */
-            --dur-instant: 0.1s;
-            --dur-quick: 0.18s;
-            --dur-natural: 0.3s;
-            --dur-graceful: 0.5s;
-            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
-            /* Z-Index */
-            --z-base: 1;
-            --z-overlay: 100;
-            --z-toast: 999;
-        }
-
-        *,
-        *::before,
-        *::after {
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
+        
+        :root {
+            --font-heading: 'DM Sans', 'Inter', system-ui, sans-serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            
+            --white: #FFFFFF;
+            --black: #0A0A0A;
+            --gray-100: #F8F8F8;
+            --gray-200: #E5E5E5;
+            --gray-300: #D4D4D4;
+            --gray-400: #A3A3A3;
+            --gray-500: #737373;
+            --gray-600: #525252;
+            --gray-700: #404040;
+            --gray-800: #262626;
+            --gray-900: #171717;
+            --navy: #0a1628;
+            --navy-light: #1a2a4a;
+            --navy-dim: rgba(10, 22, 40, 0.08);
+            --navy-glow: rgba(10, 22, 40, 0.15);
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 8rem;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        
         body {
             font-family: var(--font-body);
-            background: var(--color-bg);
-            color: var(--color-text);
-            padding: var(--space-lg);
-            min-height: 100vh;
+            background: var(--white);
+            color: var(--gray-900);
+            line-height: 1.6;
+            font-weight: 400;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+        
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+        .scroll-progress-bar {
+            height: 100%;
+            background: var(--navy);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        /* Back to Top */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--navy);
+            border: 1px solid var(--navy);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 99;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
-
-        .app {
-            max-width: 1280px;
-            width: 100%;
-            background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-md);
-            border: 1px solid var(--color-border);
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            background: var(--navy-light);
+            border-color: var(--navy-light);
+            transform: translateY(-3px);
+        }
+        
+        .display-large { font-size: clamp(2.2rem, 8vw, 5rem); font-family: var(--font-heading); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
+        .display-medium { font-size: clamp(2rem, 6vw, 4rem); font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.02em; }
+        .display-small { font-size: clamp(1.8rem, 4vw, 3rem); font-family: var(--font-heading); font-weight: 400; letter-spacing: -0.02em; }
+        .body-large { font-size: clamp(1rem, 2vw, 1.25rem); font-weight: 400; line-height: 1.7; color: var(--gray-600); }
+        .caption { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--gray-500); font-weight: 400; }
+        
+        /* Screen reader only */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
             overflow: hidden;
-            transition: box-shadow var(--dur-natural) var(--ease-out);
+            clip: rect(0,0,0,0);
+            border: 0;
         }
-        .app:hover {
-            box-shadow: var(--shadow-lg);
+        
+        /* Container */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+            width: 100%;
+            overflow-x: hidden;
         }
-
-        /* ---------- Header ---------- */
-        .header {
-            padding: var(--space-md) var(--space-xl);
-            border-bottom: 1px solid var(--color-border);
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 var(--spacing-md);
+            }
+        }
+        
+        /* Navigation */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 1rem;
+            z-index: 100;
+            mix-blend-mode: difference;
+            color: var(--white);
+            transition: all 0.4s ease;
+        }
+        @media (min-width: 768px) {
+            .main-nav {
+                padding: 1.5rem 2rem;
+            }
+        }
+        .main-nav.scrolled {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            mix-blend-mode: normal;
+            color: var(--gray-900);
+            padding: 0.8rem 1rem;
+        }
+        @media (min-width: 768px) {
+            .main-nav.scrolled {
+                padding: 1rem 2rem;
+            }
+        }
+        .nav-container {
+            max-width: 1440px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
         }
-        .logo {
+        .nav-logo {
             font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: var(--text-lg);
-            color: var(--color-accent);
+            font-size: 1rem;
+            text-decoration: none;
+            color: inherit;
             display: flex;
             align-items: center;
-            gap: var(--space-xs);
-            letter-spacing: var(--track-tight);
+            gap: 0.4rem;
+            font-weight: 600;
         }
-        .logo i {
-            font-size: var(--text-md);
-            color: var(--color-gold);
+        .nav-logo i {
+            color: var(--navy);
+            font-size: 1.2rem;
         }
-        .logo span {
-            font-weight: 400;
-            opacity: 0.35;
-            letter-spacing: var(--track-wide);
+        @media (min-width: 768px) {
+            .nav-logo {
+                font-size: 1.2rem;
+            }
+            .nav-logo i {
+                font-size: 1.4rem;
+            }
         }
-        .badge {
-            font-size: var(--text-3xs);
+        .nav-links {
+            display: none;
+            gap: 1.8rem;
+            list-style: none;
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+        .nav-link {
+            font-size: 0.65rem;
             text-transform: uppercase;
-            letter-spacing: var(--track-wider);
-            color: var(--color-text-soft);
-            border: 1px solid var(--color-border);
-            padding: var(--space-2xs) var(--space-sm);
-            border-radius: var(--radius-pill);
-            font-weight: 500;
-        }
-        .badge.accent {
-            background: var(--color-accent);
-            color: #fff;
-            border-color: var(--color-accent);
-        }
-        .badge.success {
-            background: #22c55e20;
-            color: var(--color-success);
-            border-color: transparent;
-        }
-        .badge.warning {
-            background: #f59e0b20;
-            color: var(--color-warning);
-            border-color: transparent;
-        }
-
-        /* ---------- Nav ---------- */
-        .nav {
-            display: flex;
-            gap: var(--space-2xs);
-            padding: 0 var(--space-xl);
-            border-bottom: 1px solid var(--color-border);
-            background: var(--color-bg);
-            overflow-x: auto;
-        }
-        .nav-btn {
-            padding: var(--space-sm) var(--space-md);
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
             border: none;
             background: none;
             font-family: var(--font-body);
-            font-size: var(--text-2xs);
-            font-weight: 600;
-            color: var(--color-text-soft);
-            cursor: pointer;
-            border-bottom: 2px solid transparent;
-            transition: all var(--dur-quick) var(--ease-out);
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: var(--space-xs);
-            letter-spacing: var(--track-wide);
-            position: relative;
-            top: 1px;
-        }
-        .nav-btn i {
-            font-size: var(--text-xs);
-            opacity: 0.5;
-            transition: opacity var(--dur-quick) var(--ease-out);
-        }
-        .nav-btn:hover {
-            color: var(--color-accent);
-        }
-        .nav-btn:hover i {
-            opacity: 0.8;
-        }
-        .nav-btn.active {
-            color: var(--color-accent);
-            border-bottom-color: var(--color-accent);
-        }
-        .nav-btn.active i {
-            opacity: 1;
-            color: var(--color-gold);
-        }
-
-        /* ---------- Content ---------- */
-        .content {
-            padding: var(--space-xl);
-        }
-        .tab {
-            display: none;
-            animation: fadeUp var(--dur-natural) var(--ease-out);
-        }
-        .tab.active {
-            display: block;
-        }
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ---------- Grid ---------- */
-        .grid {
-            display: grid;
-            gap: var(--space-lg);
-        }
-        .grid-2 {
-            grid-template-columns: 1fr 1fr;
-        }
-        .grid-3 {
-            grid-template-columns: 1fr 1fr 1fr;
-        }
-        .grid-4 {
-            grid-template-columns: 1fr 1fr 1fr 1fr;
-        }
-        @media (max-width: 800px) {
-            .grid-2,
-            .grid-3,
-            .grid-4 {
-                grid-template-columns: 1fr 1fr;
-            }
-            .content {
-                padding: var(--space-md);
-            }
-            .nav {
-                padding: 0 var(--space-md);
-            }
-            .nav-btn {
-                padding: var(--space-xs) var(--space-sm);
-                font-size: var(--text-3xs);
-            }
-            .header {
-                padding: var(--space-sm) var(--space-md);
-            }
-        }
-        @media (max-width: 500px) {
-            .grid-2,
-            .grid-3,
-            .grid-4 {
-                grid-template-columns: 1fr;
-            }
-            body {
-                padding: var(--space-xs);
-            }
-            .content {
-                padding: var(--space-sm);
-            }
-        }
-
-        /* ---------- Cards ---------- */
-        .card {
-            background: var(--color-bg);
-            border-radius: var(--radius-md);
-            padding: var(--space-lg) var(--space-xl);
-            border: 1px solid var(--color-border);
-            transition: border-color var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
-            position: relative;
-            overflow: hidden;
-        }
-        .card:hover {
-            border-color: var(--color-accent);
-            box-shadow: var(--shadow-xs);
-        }
-        .card-title {
-            font-family: var(--font-heading);
-            font-weight: 600;
-            font-size: var(--text-sm);
-            color: var(--color-accent);
-            margin-bottom: var(--space-md);
-            display: flex;
-            align-items: center;
-            gap: var(--space-xs);
-            letter-spacing: var(--track-normal);
-        }
-        .card-title i {
-            opacity: 0.5;
-            font-size: var(--text-xs);
-        }
-        .stat-number {
-            font-family: var(--font-heading);
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            color: var(--color-accent);
-            line-height: var(--leading-tight);
-            letter-spacing: var(--track-tight);
-            transition: all var(--dur-natural) var(--ease-out);
-        }
-        .stat-label {
-            font-size: var(--text-3xs);
-            text-transform: uppercase;
-            color: var(--color-text-soft);
-            font-weight: 600;
-            letter-spacing: var(--track-wider);
-            margin-top: var(--space-2xs);
-        }
-
-        /* ---------- Form ---------- */
-        .form-group {
-            margin-bottom: var(--space-sm);
-        }
-        .form-group label {
-            display: block;
-            font-size: var(--text-3xs);
-            text-transform: uppercase;
-            letter-spacing: var(--track-wider);
-            color: var(--color-text-soft);
-            font-weight: 600;
-            margin-bottom: var(--space-2xs);
-        }
-        input,
-        select,
-        textarea {
-            width: 100%;
-            padding: var(--space-xs) var(--space-sm);
-            background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: var(--radius-sm);
-            font-family: var(--font-body);
-            font-size: var(--text-sm);
-            outline: none;
-            transition: border-color var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
-        }
-        input:focus,
-        select:focus,
-        textarea:focus {
-            border-color: var(--color-accent);
-            box-shadow: 0 0 0 3px rgba(10, 22, 40, 0.06);
-        }
-        textarea {
-            resize: vertical;
-            min-height: 50px;
-        }
-
-        /* ---------- Buttons ---------- */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xs);
-            padding: var(--space-xs) var(--space-md);
-            border-radius: var(--radius-pill);
-            border: 1px solid var(--color-accent);
-            background: transparent;
-            color: var(--color-accent);
-            font-family: var(--font-body);
-            font-weight: 600;
-            font-size: var(--text-2xs);
-            text-transform: uppercase;
-            letter-spacing: var(--track-wider);
-            cursor: pointer;
-            transition: all var(--dur-quick) var(--ease-out);
-            white-space: nowrap;
-            text-decoration: none;
-        }
-        .btn:hover {
-            background: var(--color-accent);
-            color: #fff;
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(10, 22, 40, 0.15);
-        }
-        .btn:active {
-            transform: translateY(0);
-            box-shadow: none;
-        }
-        .btn-solid {
-            background: var(--color-accent);
-            color: #fff;
-        }
-        .btn-solid:hover {
-            background: var(--color-accent-hover);
-        }
-        .btn-sm {
-            padding: var(--space-2xs) var(--space-sm);
-            font-size: var(--text-3xs);
-        }
-        .btn-block {
-            width: 100%;
-            justify-content: center;
-        }
-        .btn-danger {
-            border-color: var(--color-danger);
-            color: var(--color-danger);
-        }
-        .btn-danger:hover {
-            background: var(--color-danger);
-            color: #fff;
-        }
-        .btn-success {
-            border-color: var(--color-success);
-            color: var(--color-success);
-        }
-        .btn-success:hover {
-            background: var(--color-success);
-            color: #fff;
-        }
-        .btn-gold {
-            border-color: var(--color-gold);
-            color: var(--color-gold);
-        }
-        .btn-gold:hover {
-            background: var(--color-gold);
-            color: #fff;
-        }
-
-        /* ---------- Table ---------- */
-        .table-wrap {
-            overflow-x: auto;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--color-border);
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: var(--text-xs);
-        }
-        th {
-            text-align: left;
-            padding: var(--space-xs) var(--space-sm);
-            color: var(--color-text-soft);
-            font-weight: 600;
-            border-bottom: 1px solid var(--color-border);
-            font-size: var(--text-3xs);
-            text-transform: uppercase;
-            letter-spacing: var(--track-wider);
-            background: var(--color-bg);
-        }
-        td {
-            padding: var(--space-xs) var(--space-sm);
-            border-bottom: 1px solid var(--color-border-light);
-            font-size: var(--text-xs);
-        }
-        tr:last-child td {
-            border-bottom: none;
-        }
-        tr:hover td {
-            background: rgba(0, 0, 0, 0.01);
-        }
-        .status {
-            padding: var(--space-2xs) var(--space-sm);
-            border-radius: var(--radius-pill);
-            font-size: var(--text-3xs);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: var(--track-wide);
-            display: inline-block;
-        }
-        .status.pending {
-            background: #f59e0b15;
-            color: var(--color-warning);
-        }
-        .status.progress {
-            background: #3b82f615;
-            color: var(--color-info);
-        }
-        .status.done {
-            background: #22c55e15;
-            color: var(--color-success);
-        }
-
-        /* ---------- 3D Container ---------- */
-        .three-box {
-            width: 100%;
-            height: 280px;
-            border-radius: var(--radius-md);
-            background: #0a0f1a;
-            border: 1px solid var(--color-border);
-            overflow: hidden;
+            font-weight: 500;
             position: relative;
         }
-        .three-box canvas {
-            width: 100% !important;
-            height: 100% !important;
-            display: block;
-        }
-        .three-box .label {
+        .nav-link::after {
+            content: '';
             position: absolute;
-            bottom: var(--space-xs);
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: var(--text-3xs);
-            color: #888;
-            background: rgba(0, 0, 0, 0.5);
-            padding: var(--space-2xs) var(--space-sm);
-            border-radius: var(--radius-pill);
-            pointer-events: none;
-            letter-spacing: var(--track-wide);
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.4s ease;
         }
-
-        /* ---------- Slider ---------- */
-        .slider-row {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            padding: var(--space-2xs) 0;
+        .nav-link:hover::after {
+            width: 100%;
         }
-        .slider-row label {
-            font-size: var(--text-3xs);
-            font-weight: 600;
-            color: var(--color-text-soft);
+        .nav-link.active {
+            /* unscrolled: white, scrolled: navy */
+            color: var(--white);
+        }
+        .main-nav.scrolled .nav-link.active {
+            color: var(--navy);
+        }
+        .nav-link.active::after {
+            width: 100%;
+            opacity: 0.5;
+        }
+        .nav-waitlist-link {
+            font-size: 0.6rem;
             text-transform: uppercase;
-            letter-spacing: var(--track-wider);
-            width: 60px;
-            flex-shrink: 0;
-        }
-        .slider-row input[type="range"] {
-            flex: 1;
-            accent-color: var(--color-accent);
-            height: 3px;
-            background: var(--color-border);
-            border-radius: var(--radius-pill);
-            appearance: none;
-            outline: none;
-            padding: 0;
-            border: none;
-        }
-        .slider-row input[type="range"]::-webkit-slider-thumb {
-            appearance: none;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--color-accent);
-            cursor: pointer;
-            border: 2px solid #fff;
-            box-shadow: var(--shadow-xs);
-            transition: transform var(--dur-quick) var(--ease-out);
-        }
-        .slider-row input[type="range"]::-webkit-slider-thumb:hover {
-            transform: scale(1.2);
-        }
-        .slider-row .val {
-            min-width: 28px;
-            text-align: right;
-            font-weight: 700;
-            color: var(--color-accent);
-            font-size: var(--text-xs);
-            font-family: var(--font-heading);
-        }
-
-        /* ---------- Wallet ---------- */
-        .wallet {
-            display: flex;
-            align-items: center;
-            gap: var(--space-xl);
-            flex-wrap: wrap;
-        }
-        .wallet .balance {
-            font-family: var(--font-heading);
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            color: var(--color-accent);
-            letter-spacing: var(--track-tight);
-        }
-        .wallet .balance small {
-            font-size: var(--text-sm);
-            font-weight: 400;
-            color: var(--color-text-soft);
-        }
-        .wallet .address {
-            font-size: var(--text-2xs);
-            color: var(--color-text-soft);
-            background: var(--color-bg);
-            padding: var(--space-2xs) var(--space-sm);
-            border-radius: var(--radius-pill);
-            font-family: monospace;
-            letter-spacing: 0.04em;
-        }
-
-        /* ---------- Insight ---------- */
-        .insight {
-            background: var(--color-bg);
-            padding: var(--space-sm) var(--space-md);
-            border-radius: var(--radius-sm);
-            font-size: var(--text-xs);
-            color: var(--color-text);
-            margin-top: var(--space-sm);
-            display: flex;
-            align-items: flex-start;
-            gap: var(--space-xs);
-            transition: all var(--dur-natural) var(--ease-out);
-        }
-        .insight i {
-            color: var(--color-gold);
-            flex-shrink: 0;
-            margin-top: 0.1em;
-        }
-        .insight strong {
-            color: var(--color-accent);
-            font-weight: 600;
-        }
-
-        /* ---------- Chart ---------- */
-        .chart-box {
-            height: 160px;
+            letter-spacing: 0.12em;
+            color: inherit;
+            text-decoration: none;
             position: relative;
-            margin: var(--space-sm) 0;
+            font-weight: 500;
+            font-family: var(--font-body);
         }
-        .chart-box canvas {
-            width: 100% !important;
-            height: 100% !important;
+        .nav-waitlist-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--navy);
+            transition: width 0.4s ease;
         }
-
-        /* ---------- Toast ---------- */
-        .toast {
+        .nav-waitlist-link:hover::after {
+            width: 100%;
+        }
+        .nav-waitlist-link .navy {
+            color: var(--navy);
+        }
+        .navy {
+            color: var(--navy);
+        }
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: inherit;
+        }
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-overlay {
             position: fixed;
-            bottom: var(--space-xl);
-            right: var(--space-xl);
-            background: var(--color-accent);
-            color: #fff;
-            padding: var(--space-sm) var(--space-lg);
-            border-radius: var(--radius-md);
-            font-size: var(--text-xs);
-            box-shadow: var(--shadow-md);
-            z-index: var(--z-toast);
-            animation: fadeUp var(--dur-natural) var(--ease-out);
-            max-width: 340px;
-            letter-spacing: var(--track-normal);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--white);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: translateX(100%);
+            transition: transform 0.4s ease;
+        }
+        .mobile-menu-overlay.active {
+            transform: translateX(0);
+        }
+        .menu-close-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--gray-900);
+            cursor: pointer;
+        }
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: center;
+        }
+        .mobile-nav-links button,
+        .mobile-nav-links a {
+            color: var(--gray-900);
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-family: var(--font-heading);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
             font-weight: 500;
         }
-        .toast.error {
-            background: #dc2626;
+        .mobile-nav-links button:hover,
+        .mobile-nav-links a:hover {
+            color: var(--navy);
         }
-        .toast.success {
-            background: #16a34a;
+        .mobile-nav-links .mobile-waitlist {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            border: 1px solid var(--navy);
+            padding: 0.4rem 1.5rem;
+            border-radius: 50px;
+            color: var(--navy);
+            font-weight: 600;
+            background: transparent;
         }
-
-        /* ---------- Progress ---------- */
-        .progress-bar {
-            height: 3px;
-            background: var(--color-border);
-            border-radius: var(--radius-pill);
-            overflow: hidden;
-            margin: var(--space-xs) 0;
+        .mobile-nav-links .mobile-waitlist:hover {
+            background: var(--navy);
+            color: var(--white);
         }
-        .progress-bar .fill {
-            height: 100%;
-            background: var(--color-accent);
-            border-radius: var(--radius-pill);
-            transition: width var(--dur-graceful) var(--ease-out);
+        
+        /* ===== PAGE GRID CONTAINER (for smooth transitions) ===== */
+        .pages-wrapper {
+            display: grid;
         }
-
-        /* ---------- Utility ---------- */
-        .text-soft {
-            color: var(--color-text-soft);
+        .page {
+            grid-row: 1;
+            grid-column: 1;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0s 0.4s;
+            pointer-events: none;
+            padding-top: 6rem;
+            min-height: 100vh;
         }
-        .text-sm {
-            font-size: var(--text-xs);
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.4s ease, visibility 0s 0s;
+            pointer-events: auto;
         }
-        .text-xs {
-            font-size: var(--text-2xs);
+        .page .container {
+            padding-top: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
         }
-        .mt-sm {
-            margin-top: var(--space-sm);
+        
+        /* ===== HOME PAGE SECTIONS ===== */
+        .fade-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
         }
-        .mt-md {
-            margin-top: var(--space-md);
+        .fade-section.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
-        .mb-sm {
-            margin-bottom: var(--space-sm);
-        }
-        .flex {
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
             display: flex;
+            align-items: center;
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 8rem 0 var(--spacing-lg);
+            position: relative;
+            overflow: hidden;
         }
-        .flex-between {
+        .hero .container {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .hero .hero-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards;
+        }
+        .hero .hero-line:nth-child(1) { animation-delay: 0.2s; }
+        .hero .hero-line:nth-child(2) { animation-delay: 0.6s; }
+        .hero .hero-line:nth-child(3) { animation-delay: 1s; font-weight: 600; color: #E87D00}
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .quiet-cta {
+            margin-top: 2rem;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.4s forwards;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gray-400);
+            display: inline-block;
+            text-decoration: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: var(--font-body);
+            transition: color 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+        .quiet-cta::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.4s ease;
+        }
+        .quiet-cta:hover::after {
+            width: 100%;
+        }
+        .quiet-cta:hover {
+            color: var(--white);
+        }
+        
+        /* Contradiction */
+        .contradiction {
+            padding: var(--spacing-lg) 0;
+            background: var(--white);
+        }
+        @media (min-width: 768px) {
+            .contradiction {
+                padding: var(--spacing-xl) 0;
+            }
+        }
+        .contradiction-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .contradiction-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .numbered-list {
+            margin-top: 2rem;
+        }
+        .numbered-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+        .numbered-marker {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--navy);
+            font-family: var(--font-heading);
+            min-width: 3rem;
+        }
+        .numbered-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-family: var(--font-heading);
+        }
+        .numbered-content p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+        }
+        
+        /* Pivot */
+        .pivot {
+            padding: var(--spacing-lg) 0;
+            background: var(--gray-100);
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .pivot {
+                padding: var(--spacing-xl) 0;
+            }
+        }
+        .pivot-line {
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            max-width: 800px;
+            margin: 0 auto;
+            letter-spacing: -0.02em;
+        }
+        
+        /* Pillars (short) */
+        .pillars-short {
+            padding: var(--spacing-lg) 0;
+        }
+        @media (min-width: 768px) {
+            .pillars-short {
+                padding: var(--spacing-xl) 0;
+            }
+        }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2px;
+            background: var(--gray-200);
+            margin-top: var(--spacing-md);
+        }
+        @media (min-width: 640px) {
+            .pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .pillar {
+            background: var(--white);
+            padding: var(--spacing-md);
+            transition: all 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            .pillar {
+                padding: var(--spacing-lg);
+            }
+        }
+        .pillar:hover {
+            background: var(--gray-100);
+        }
+        .pillar .pillar-icon {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 0.6rem;
+        }
+        .pillar h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            font-family: var(--font-heading);
+        }
+        .pillar p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+        .pillar .pillar-cta {
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--navy);
+            text-decoration: none;
+            position: relative;
+            font-weight: 500;
+            font-family: var(--font-body);
+        }
+        .pillar .pillar-cta::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--navy);
+            transition: width 0.4s ease;
+        }
+        .pillar .pillar-cta:hover::after {
+            width: 100%;
+        }
+        
+        /* Engine (short) */
+        .engine-short {
+            background: var(--gray-900);
+            color: var(--white);
+            padding: var(--spacing-lg) 0;
+        }
+        @media (min-width: 768px) {
+            .engine-short {
+                padding: var(--spacing-xl) 0;
+            }
+        }
+        .engine-short .caption {
+            color: var(--gray-400);
+        }
+        
+        /* Mezer */
+        .mezer-short {
+            padding: var(--spacing-lg) 0;
+        }
+        @media (min-width: 768px) {
+            .mezer-short {
+                padding: var(--spacing-xl) 0;
+            }
+        }
+        .mezer-short .mezer-teaser {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+        @media (min-width: 768px) {
+            .mezer-short .mezer-teaser {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .mezer-short .mezer-visual {
+            background: var(--gray-100);
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        @media (min-width: 768px) {
+            .mezer-short .mezer-visual {
+                height: 400px;
+            }
+        }
+        .mezer-short .mezer-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .mezer-short .mezer-visual .overlay-icon {
+            position: absolute;
+            font-size: 3rem;
+            color: var(--navy);
+            opacity: 0.2;
+        }
+        .mezer-short .tech-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .mezer-short .tech-features .tech-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        .mezer-short .tech-features .tech-item i {
+            color: var(--navy);
+            width: 1.2rem;
+        }
+        .mezer-short .mezer-cta {
+            margin-top: 1.5rem;
+        }
+        .mezer-short .mezer-cta a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--navy);
+            text-decoration: none;
+            position: relative;
+            font-weight: 500;
+            font-family: var(--font-body);
+        }
+        .mezer-short .mezer-cta a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--navy);
+            transition: width 0.4s ease;
+        }
+        .mezer-short .mezer-cta a:hover::after {
+            width: 100%;
+        }
+        
+        /* Identity */
+        .identity {
+            background: var(--black);
+            color: var(--white);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .identity {
+                padding: var(--spacing-xl) 0;
+            }
+        }
+        .identity-block {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .identity-line {
+            font-family: var(--font-heading);
+            font-size: clamp(1.8rem, 6vw, 4rem);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+            font-weight: 600;
+        }
+        .identity-line.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Waitlist */
+        .waitlist-section {
+            background: var(--gray-100);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+        }
+        @media (min-width: 768px) {
+            .waitlist-section {
+                padding: var(--spacing-xl) 0;
+            }
+        }
+        .waitlist-form {
+            display: flex;
+            gap: 0.8rem;
+            max-width: 520px;
+            margin: 1.5rem auto 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .waitlist-form input {
+            flex: 1;
+            min-width: 200px;
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: 50px;
+            padding: 0.7rem 1.2rem;
+            color: var(--gray-900);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .waitlist-form input:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px var(--navy-dim);
+        }
+        .waitlist-form input::placeholder {
+            color: var(--gray-400);
+        }
+        .waitlist-counter {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+        .waitlist-counter strong {
+            color: var(--navy);
+        }
+        
+        /* Outlined pill button */
+        .btn-outline-pill {
+            display: inline-block;
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            border: 1px solid var(--navy);
+            background: transparent;
+            color: var(--navy);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .btn-outline-pill:hover {
+            background: var(--navy);
+            color: var(--white);
+            border-color: var(--navy);
+            transform: translateY(-2px);
+        }
+        .btn-outline-pill.white {
+            border-color: var(--white);
+            color: var(--white);
+        }
+        .btn-outline-pill.white:hover {
+            background: var(--white);
+            color: var(--navy);
+        }
+        .btn-outline-pill.dark {
+            border-color: var(--gray-900);
+            color: var(--gray-900);
+        }
+        .btn-outline-pill.dark:hover {
+            background: var(--gray-900);
+            color: var(--white);
+        }
+        
+        /* Invitation */
+        .invitation {
+            background: var(--white);
+            padding: var(--spacing-lg) 0;
+        }
+        @media (min-width: 768px) {
+            .invitation {
+                padding: var(--spacing-xl) 0;
+            }
+        }
+        .invitation-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+        }
+        @media (min-width: 640px) {
+            .invitation-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .invitation-card {
+            background: var(--gray-100);
+            padding: 1.8rem;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .invitation-card:hover {
+            background: var(--gray-200);
+        }
+        .invitation-card .icon {
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+        .invitation-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-family: var(--font-heading);
+        }
+        .invitation-card p {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            flex-grow: 1;
+        }
+        .invitation-card ul {
+            list-style: none;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        .invitation-card ul li {
+            padding: 0.2rem 0;
+            display: flex;
+            gap: 0.5rem;
+            align-items: baseline;
+        }
+        .invitation-card ul li::before {
+            content: "▹";
+            color: var(--navy);
+            font-weight: 700;
+        }
+        .invitation-card .card-cta {
+            margin-top: 1.2rem;
+            align-self: flex-start;
+        }
+        
+        /* ===== SOLUTIONS PAGE ===== */
+        .solutions-grid-full {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: var(--spacing-md);
+        }
+        @media (min-width: 640px) {
+            .solutions-grid-full {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        .solution-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 1.8rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .solution-card:hover {
+            border-color: var(--navy);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        }
+        .solution-card .solution-icon {
+            font-size: 1.8rem;
+            color: var(--navy);
+            margin-bottom: 0.6rem;
+        }
+        .solution-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            font-family: var(--font-heading);
+        }
+        .solution-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+        .solution-card ul {
+            list-style: none;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        .solution-card ul li {
+            padding: 0.2rem 0;
+            display: flex;
+            gap: 0.5rem;
+            align-items: baseline;
+        }
+        .solution-card ul li::before {
+            content: "▹";
+            color: var(--navy);
+            font-weight: 700;
+        }
+        
+        /* Apply section */
+        .apply-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--gray-200);
+        }
+        .apply-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .apply-form .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .apply-form label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gray-500);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-family: var(--font-body);
+        }
+        .apply-form input,
+        .apply-form textarea,
+        .apply-form select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: 8px;
+            color: var(--gray-900);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .apply-form input:focus,
+        .apply-form textarea:focus,
+        .apply-form select:focus {
+            border-color: var(--navy);
+            box-shadow: 0 0 0 3px var(--navy-dim);
+        }
+        .apply-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .apply-form .submit-row {
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        /* ===== TEAM PAGE ===== */
+        .team-page .team-tabs {
+            display: flex;
+            gap: 1.5rem;
+            margin: 2rem 0 1.5rem;
+            flex-wrap: wrap;
+        }
+        .team-page .tab-button {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+            font-weight: 600;
+        }
+        .team-page .tab-button.active {
+            color: var(--gray-900);
+            border-bottom-color: var(--navy);
+        }
+        .team-page .tab-button:hover {
+            color: var(--gray-900);
+        }
+        .team-page .team-grid-full {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 1.5rem;
+        }
+        .team-page .team-member-full {
+            text-align: center;
+        }
+        .team-page .member-image-full {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 0.8rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--gray-200);
+            transition: border-color 0.3s ease;
+        }
+        @media (min-width: 480px) {
+            .team-page .member-image-full {
+                width: 140px;
+                height: 140px;
+            }
+        }
+        .team-page .member-image-full:hover {
+            border-color: var(--navy);
+        }
+        .team-page .member-image-full img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .team-page .member-name-full {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.1rem;
+            font-family: var(--font-heading);
+        }
+        .team-page .member-role-full {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+        .team-page .advisors-note {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-200);
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+        
+        /* ===== INVESTORS PAGE ===== */
+        .investor-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: var(--spacing-md);
+        }
+        @media (min-width: 640px) {
+            .investor-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .investor-card {
+            background: var(--gray-100);
+            padding: 1.8rem;
+            border-radius: 8px;
+        }
+        .investor-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-family: var(--font-heading);
+        }
+        .investor-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+        .investor-card .number {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--navy);
+            font-family: var(--font-heading);
+        }
+        .investor-card .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+        
+        /* Use of Funds */
+        .use-of-funds {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--gray-100);
+            border-radius: 8px;
+        }
+        .use-of-funds h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-heading);
+        }
+        .use-of-funds .funds-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+        @media (max-width: 640px) {
+            .use-of-funds .funds-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+        }
+        .use-of-funds .fund-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--gray-200);
         }
-        .flex-center {
+        .use-of-funds .fund-item:last-child {
+            border-bottom: none;
+        }
+        .use-of-funds .fund-item .fund-label {
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            font-weight: 400;
+        }
+        .use-of-funds .fund-item .fund-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--gray-900);
+            font-family: var(--font-heading);
+        }
+        .use-of-funds .fund-total {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--gray-300);
             display: flex;
-            align-items: center;
-            gap: var(--space-xs);
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 1.1rem;
         }
-        .flex-wrap {
-            flex-wrap: wrap;
+        .use-of-funds .fund-total .total-label {
+            font-family: var(--font-heading);
         }
-        .gap-sm {
-            gap: var(--space-sm);
+        .use-of-funds .fund-total .total-value {
+            color: var(--navy);
         }
-        .gap-md {
-            gap: var(--space-md);
+        
+        /* Investor CTA */
+        .investor-cta {
+            margin-top: 2rem;
+            text-align: center;
         }
+        .investor-cta a {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--navy);
+            text-decoration: none;
+            position: relative;
+            font-weight: 500;
+            font-family: var(--font-body);
+        }
+        .investor-cta a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--navy);
+            transition: width 0.4s ease;
+        }
+        .investor-cta a:hover::after {
+            width: 100%;
+        }
+        .investor-cta .note {
+            margin-top: 0.8rem;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+        }
+        
+        /* ===== CASE STUDIES PAGE ===== */
+        .case-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: var(--spacing-md);
+        }
+        @media (min-width: 640px) {
+            .case-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .case-card {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 1.8rem;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+        }
+        .case-card:hover {
+            border-color: var(--navy);
+        }
+        .case-card .case-metric {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--navy);
+            font-family: var(--font-heading);
+        }
+        .case-card .case-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+        .case-card blockquote {
+            margin: 1rem 0 0;
+            padding-left: 1.2rem;
+            border-left: 3px solid var(--navy);
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--gray-600);
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--gray-900);
+            color: var(--white);
+            padding: var(--spacing-lg) 0 var(--spacing-md);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (min-width: 640px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+                gap: 4rem;
+            }
+        }
+        .footer h4 {
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+        .footer .footer-contact-item {
+            margin-bottom: 0.6rem;
+        }
+        .footer .footer-contact-item .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray-500);
+            font-weight: 600;
+        }
+        .footer .footer-contact-item .value {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+        }
+        .footer .footer-contact-item .value a {
+            color: var(--gray-400);
+            text-decoration: none;
+            position: relative;
+        }
+        .footer .footer-contact-item .value a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--navy);
+            transition: width 0.4s ease;
+        }
+        .footer .footer-contact-item .value a:hover::after {
+            width: 100%;
+        }
+        .footer .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+        .footer .footer-social a {
+            color: var(--gray-500);
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+        .footer .footer-social a:hover {
+            color: var(--navy);
+        }
+        .footer .footer-waitlist-link {
+            color: var(--navy);
+            text-decoration: none;
+            position: relative;
+            font-weight: 500;
+        }
+        .footer .footer-waitlist-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--navy);
+            transition: width 0.4s ease;
+        }
+        .footer .footer-waitlist-link:hover::after {
+            width: 100%;
+        }
+        .footer-bottom {
+            border-top: 1px solid var(--gray-800);
+            padding-top: 2rem;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            text-align: center;
+        }
+        
+        /* ===== UTILITY ===== */
         .hidden {
             display: none !important;
         }
-        .w-full {
-            width: 100%;
+        .text-navy { color: var(--navy); }
+        .text-muted { color: var(--gray-500); }
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mt-3 { margin-top: 2rem; }
+        .mb-3 { margin-bottom: 2rem; }
+        .flex { display: flex; }
+        .flex-center { display: flex; align-items: center; gap: 0.5rem; }
+        .gap-1 { gap: 0.5rem; }
+        .gap-2 { gap: 1rem; }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .page {
+                padding-top: 5rem;
+            }
+            .hero {
+                min-height: 80vh;
+                padding: 6rem 0 2rem;
+            }
+            .hero .hero-line {
+                font-size: clamp(2rem, 7vw, 3rem);
+            }
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+            .solutions-grid-full {
+                grid-template-columns: 1fr;
+            }
+            .team-page .team-grid-full {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .investor-grid {
+                grid-template-columns: 1fr;
+            }
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+            .mezer-short .mezer-teaser {
+                grid-template-columns: 1fr;
+            }
+            .mezer-short .tech-features {
+                grid-template-columns: 1fr 1fr;
+            }
+            .invitation-grid {
+                grid-template-columns: 1fr;
+            }
+            .use-of-funds .funds-grid {
+                grid-template-columns: 1fr;
+            }
         }
-        .font-heading {
-            font-family: var(--font-heading);
+        
+        @media (max-width: 480px) {
+            .display-small {
+                font-size: 1.6rem;
+            }
+            .display-large {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+            .team-page .team-grid-full {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            .team-page .member-image-full {
+                width: 80px;
+                height: 80px;
+            }
+            .mezer-short .tech-features {
+                grid-template-columns: 1fr;
+            }
+            .use-of-funds {
+                padding: 1.2rem;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="app">
-
-        <!-- HEADER -->
-        <header class="header">
-            <div class="logo"><i class="fas fa-shark"></i> Design Shark <span>Tools</span></div>
-            <div class="flex-center gap-sm">
-                <span class="badge accent">Smart Suite</span>
-                <span class="badge">v2.1</span>
-                <span class="badge success" id="dataIndicator" style="display:none;">● Data saved</span>
-            </div>
-        </header>
-
-        <!-- NAV -->
-        <nav class="nav" id="nav">
-            <button class="nav-btn active" data-tab="measure"><i class="fas fa-ruler"></i> Measure</button>
-            <button class="nav-btn" data-tab="avatar"><i class="fas fa-cube"></i> Avatar</button>
-            <button class="nav-btn" data-tab="atelier"><i class="fas fa-store"></i> Atelier</button>
-            <button class="nav-btn" data-tab="token"><i class="fas fa-coins"></i> Token</button>
-            <button class="nav-btn" data-tab="profile"><i class="fas fa-id-card"></i> Profile</button>
-        </nav>
-
-        <!-- CONTENT -->
-        <div class="content">
-
-            <!-- ===== MEASURE ===== -->
-            <div class="tab active" id="tab-measure">
-                <div class="grid grid-2">
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-camera"></i> AI Body Measure</div>
-                        <p class="text-sm text-soft mb-sm">Upload a photo to extract precise measurements.</p>
-                        <input type="file" id="measureUpload" accept="image/*" />
-                        <div class="flex-center mt-sm gap-md" style="flex-wrap:wrap;">
-                            <div style="width:80px;height:100px;background:var(--color-bg);border-radius:var(--radius-sm);border:1px solid var(--color-border);display:flex;align-items:center;justify-content:center;font-size:var(--text-2xs);color:var(--color-text-soft);overflow:hidden;" id="measurePreview">
-                                <i class="fas fa-user" style="font-size:1.8rem;opacity:0.15;"></i>
-                            </div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-2xs) var(--space-md);flex:1;">
-                                <div class="text-sm">Chest <strong class="font-heading" style="color:var(--color-accent);" id="mChest">—</strong></div>
-                                <div class="text-sm">Waist <strong class="font-heading" style="color:var(--color-accent);" id="mWaist">—</strong></div>
-                                <div class="text-sm">Hip <strong class="font-heading" style="color:var(--color-accent);" id="mHip">—</strong></div>
-                                <div class="text-sm">Inseam <strong class="font-heading" style="color:var(--color-accent);" id="mInseam">—</strong></div>
-                                <div class="text-sm">Shoulder <strong class="font-heading" style="color:var(--color-accent);" id="mShoulder">—</strong></div>
-                                <div class="text-sm">Neck <strong class="font-heading" style="color:var(--color-accent);" id="mNeck">—</strong></div>
-                            </div>
-                        </div>
-                        <div class="flex gap-sm mt-md">
-                            <button class="btn btn-solid" id="measureBtn"><i class="fas fa-robot"></i> Extract</button>
-                            <button class="btn btn-gold hidden" id="applyToAvatarBtn"><i class="fas fa-cube"></i> Apply to Avatar</button>
-                        </div>
-                        <div class="insight hidden" id="measureInsight"><i class="fas fa-check-circle" style="color:var(--color-success);"></i> <strong>97%</strong> confidence — measurements ready</div>
-                    </div>
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-clock"></i> History</div>
-                        <div id="measureHistory"><p class="text-sm text-soft">No measurements yet.</p></div>
-                        <div class="flex-between mt-md">
-                            <span class="text-xs text-soft">Last: <span id="measureLast">Never</span></span>
-                            <button class="btn btn-danger btn-sm" id="clearMeasurements"><i class="fas fa-trash"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== AVATAR ===== -->
-            <div class="tab" id="tab-avatar">
-                <div class="grid grid-2">
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-cube"></i> 3D Avatar</div>
-                        <div class="three-box" id="avatarContainer"><div class="label">↻ Drag · Scroll to zoom</div></div>
-                        <div class="flex gap-sm mt-md flex-wrap">
-                            <button class="btn btn-sm" id="gJacket">🧥 Jacket</button>
-                            <button class="btn btn-sm" id="gDress">👗 Dress</button>
-                            <button class="btn btn-sm" id="gSuit">🤵 Suit</button>
-                            <button class="btn btn-sm" id="gNone">✕ None</button>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-sliders-h"></i> Measurements</div>
-                        <div class="slider-row"><label>Chest</label><input type="range" id="sliderChest" min="70" max="140" value="98" /><span class="val" id="valChest">98</span></div>
-                        <div class="slider-row"><label>Waist</label><input type="range" id="sliderWaist" min="60" max="120" value="82" /><span class="val" id="valWaist">82</span></div>
-                        <div class="slider-row"><label>Hip</label><input type="range" id="sliderHip" min="70" max="140" value="104" /><span class="val" id="valHip">104</span></div>
-                        <div class="slider-row"><label>Inseam</label><input type="range" id="sliderInseam" min="60" max="100" value="78" /><span class="val" id="valInseam">78</span></div>
-                        <button class="btn btn-solid mt-md" id="applyAvatar"><i class="fas fa-sync"></i> Update Avatar</button>
-                        <div class="insight mt-sm"><i class="fas fa-magic"></i> <span id="avatarFitLabel">No garment</span> — <span id="avatarFitVerdict" style="color:var(--color-success);">adjust sliders to preview fit</span></div>
-                        <div class="grid grid-4 mt-sm" style="gap:var(--space-2xs);">
-                            <div><span class="text-xs text-soft">Chest</span><br /><strong class="font-heading" style="color:var(--color-accent);" id="fitChest">98</strong></div>
-                            <div><span class="text-xs text-soft">Waist</span><br /><strong class="font-heading" style="color:var(--color-accent);" id="fitWaist">82</strong></div>
-                            <div><span class="text-xs text-soft">Hip</span><br /><strong class="font-heading" style="color:var(--color-accent);" id="fitHip">104</strong></div>
-                            <div><span class="text-xs text-soft">Inseam</span><br /><strong class="font-heading" style="color:var(--color-accent);" id="fitInseam">78</strong></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== ATELIER + AI ===== -->
-            <div class="tab" id="tab-atelier">
-                <div class="grid grid-3 mb-sm">
-                    <div class="card"><div class="stat-number" id="atelierTotal">0</div><div class="stat-label">Orders</div></div>
-                    <div class="card"><div class="stat-number" id="atelierPending">0</div><div class="stat-label">In Progress</div></div>
-                    <div class="card"><div class="stat-number" id="atelierDone">0</div><div class="stat-label">Completed</div></div>
-                </div>
-                <div class="grid grid-2">
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-list"></i> Order Queue</div>
-                        <div class="flex-between mb-sm">
-                            <span class="text-sm text-soft"><span id="orderCount">0</span> orders</span>
-                            <button class="btn btn-sm" id="addOrder"><i class="fas fa-plus"></i> Sample</button>
-                        </div>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>Client</th><th>Garment</th><th>Status</th><th>ETA</th><th></th></tr></thead>
-                                <tbody id="orderTable"><tr><td colspan="5" class="text-sm text-soft" style="text-align:center;">No orders.</td></tr></tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="card">
-                            <div class="card-title"><i class="fas fa-chart-line"></i> Demand Forecast</div>
-                            <div class="chart-box"><canvas id="demandChart"></canvas></div>
-                            <div class="flex-between mt-sm">
-                                <div class="form-group" style="margin-bottom:0;flex:1;">
-                                    <select id="demandGarment" style="font-size:var(--text-2xs);">
-                                        <option>Agbada</option>
-                                        <option>Suit</option>
-                                        <option>Dress</option>
-                                        <option>Kaftan</option>
-                                    </select>
-                                </div>
-                                <div class="form-group" style="margin-bottom:0;flex:1;">
-                                    <select id="demandRegion" style="font-size:var(--text-2xs);">
-                                        <option>Lagos</option>
-                                        <option>Abuja</option>
-                                        <option>Port Harcourt</option>
-                                    </select>
-                                </div>
-                                <button class="btn btn-sm btn-solid" id="simulateDemand"><i class="fas fa-play"></i> Simulate</button>
-                            </div>
-                            <div class="insight mt-sm" id="demandInsight"><i class="fas fa-bullseye"></i> <strong>+15%</strong> projected increase next quarter</div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title"><i class="fas fa-truck"></i> IoT Tracking</div>
-                            <div class="flex gap-sm mb-sm flex-wrap">
-                                <span class="badge success">● 3 active</span>
-                                <span class="badge warning">● 2 in transit</span>
-                            </div>
-                            <div class="table-wrap">
-                                <table>
-                                    <thead><tr><th>Tag</th><th>Order</th><th>Location</th><th>Status</th></tr></thead>
-                                    <tbody>
-                                        <tr><td>#A4F2</td><td>Agbada · Aisha</td><td>Lagos</td><td><span class="status done">Ready</span></td></tr>
-                                        <tr><td>#B7E3</td><td>Suit · Chidi</td><td>Transit</td><td><span class="status progress">Moving</span></td></tr>
-                                        <tr><td>#C9D1</td><td>Dress · Zainab</td><td>Abuja</td><td><span class="status pending">Pending</span></td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== TOKEN ===== -->
-            <div class="tab" id="tab-token">
-                <div class="grid grid-2">
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-wallet"></i> Stitch Token</div>
-                        <div class="wallet">
-                            <div>
-                                <div class="balance" id="tokenBalance">2,450 <small>STCH</small></div>
-                                <div class="address">0x7F4...3A9B · Sepolia</div>
-                            </div>
-                            <div class="flex gap-sm">
-                                <button class="btn btn-solid" id="mintTokens"><i class="fas fa-plus"></i> Mint</button>
-                                <button class="btn" id="transferTokens"><i class="fas fa-arrow-right"></i> Transfer</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-crown"></i> Tier Progress</div>
-                        <div style="display:flex;flex-direction:column;gap:var(--space-sm);">
-                            <div>
-                                <div class="flex-between"><strong class="font-heading" style="font-size:var(--text-sm);">Collector</strong><span class="badge success">Active</span></div>
-                                <p class="text-xs text-soft">Early access to lookbooks.</p>
-                            </div>
-                            <div>
-                                <div class="flex-between"><strong class="font-heading" style="font-size:var(--text-sm);">Patron</strong><span class="badge">1,000 STCH</span></div>
-                                <div class="progress-bar"><div class="fill" style="width:100%;" id="patronProgress"></div></div>
-                                <p class="text-xs text-soft" id="patronLabel">2,450 / 1,000 — Unlocked ✓</p>
-                            </div>
-                            <div>
-                                <div class="flex-between"><strong class="font-heading" style="font-size:var(--text-sm);">Legend</strong><span class="badge">5,000 STCH</span></div>
-                                <div class="progress-bar"><div class="fill" style="width:49%;" id="legendProgress"></div></div>
-                                <p class="text-xs text-soft" id="legendLabel">2,450 / 5,000 — 49% complete</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-history"></i> Transactions</div>
-                        <div class="table-wrap">
-                            <table>
-                                <thead><tr><th>Type</th><th>Amount</th><th>From/To</th><th>Status</th></tr></thead>
-                                <tbody id="tokenTxTable"><tr><td colspan="4" class="text-sm text-soft" style="text-align:center;">No transactions.</td></tr></tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-gift"></i> Earn</div>
-                        <div class="flex gap-sm flex-wrap">
-                            <button class="btn btn-success btn-sm" id="earnReferral"><i class="fas fa-user-plus"></i> Referral +50</button>
-                            <button class="btn btn-success btn-sm" id="earnReview"><i class="fas fa-star"></i> Review +25</button>
-                            <button class="btn btn-success btn-sm" id="earnAdoption"><i class="fas fa-rocket"></i> Adopt +100</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== PROFILE ===== -->
-            <div class="tab" id="tab-profile">
-                <div class="grid grid-2">
-                    <div class="card">
-                        <div class="card-title"><i class="fas fa-id-card"></i> Digital Profile</div>
-                        <form id="profileForm">
-                            <div class="form-group"><label>Name</label><input type="text" id="profileName" placeholder="Aisha Bello" /></div>
-                            <div class="grid grid-2" style="gap:var(--space-sm);">
-                                <div class="form-group"><label>Email</label><input type="email" id="profileEmail" placeholder="aisha@example.com" /></div>
-                                <div class="form-group"><label>Phone</label><input type="text" id="profilePhone" placeholder="+234 800 123 4567" /></div>
-                            </div>
-                            <div class="grid grid-2" style="gap:var(--space-sm);">
-                                <div class="form-group"><label>Style</label><select id="profileStyle"><option>Modern</option><option>Classic</option><option>Avant‑garde</option></select></div>
-                                <div class="form-group"><label>Location</label><select id="profileLocation"><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></div>
-                            </div>
-                            <div class="grid grid-2" style="gap:var(--space-sm);">
-                                <div class="form-group"><label>Chest (cm)</label><input type="number" id="profileChest" placeholder="98" /></div>
-                                <div class="form-group"><label>Waist (cm)</label><input type="number" id="profileWaist" placeholder="82" /></div>
-                            </div>
-                            <button type="submit" class="btn btn-solid btn-block mt-sm"><i class="fas fa-save"></i> Save Profile</button>
-                        </form>
-                    </div>
-                    <div>
-                        <div class="card">
-                            <div class="card-title"><i class="fas fa-users"></i> Saved Profiles</div>
-                            <div id="profileList"><p class="text-sm text-soft">No profiles yet.</p></div>
-                            <div class="flex-between mt-md">
-                                <span class="text-xs text-soft">Total: <strong id="profileCount">0</strong></span>
-                                <button class="btn btn-danger btn-sm" id="clearProfiles"><i class="fas fa-trash"></i></button>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title"><i class="fas fa-link"></i> Share</div>
-                            <p class="text-sm text-soft mb-sm">Copy a link to share this profile with your atelier.</p>
-                            <div class="flex gap-sm">
-                                <input type="text" id="shareLink" value="https://designshark.io/p/7F4A" readonly style="flex:1;" />
-                                <button class="btn btn-solid btn-sm" id="copyShareLink"><i class="fas fa-copy"></i> Copy</button>
-                            </div>
-                            <div class="insight hidden mt-sm" id="shareConfirmation"><i class="fas fa-check-circle" style="color:var(--color-success);"></i> Link copied to clipboard</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- FOOTER -->
-        <div style="padding:var(--space-sm) var(--space-xl);border-top:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-xs);font-size:var(--text-2xs);color:var(--color-text-soft);background:var(--color-bg);">
-            <span><strong>Design Shark</strong> · Tools v2.1</span>
-            <span><a href="#" onclick="window.print();return false;" style="color:var(--color-accent);text-decoration:none;font-weight:500;"><i class="fas fa-print"></i> Print</a></span>
-        </div>
-
+    <!-- Scroll Progress -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar" id="scrollProgress"></div>
     </div>
+
+    <!-- Navigation -->
+    <nav class="main-nav" id="mainNav">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo" id="navLogo">
+                <i class="fas fa-fish"></i> Design Shark International
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><button class="nav-link" data-page="solutions">Solutions</button></li>
+                <li><button class="nav-link" data-page="team">Team</button></li>
+                <li><button class="nav-link" data-page="investors">Investors</button></li>
+                <li><button class="nav-link" data-page="case-studies">Case Studies</button></li>
+                <li><a href="#waitlist" class="nav-waitlist-link">Join <span class="navy">Waitlist</span></a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <button class="menu-close-btn" id="menuCloseBtn" aria-label="Close menu">✕</button>
+        <div class="mobile-nav-links">
+            <a href="#hero">Home</a>
+            <button data-page="solutions">Solutions</button>
+            <button data-page="team">Team</button>
+            <button data-page="investors">Investors</button>
+            <button data-page="case-studies">Case Studies</button>
+            <a href="#waitlist" class="mobile-waitlist">Join Waitlist</a>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         PAGES WRAPPER (grid for smooth cross‑fade)
+    ================================================================ -->
+    <div class="pages-wrapper" id="pagesWrapper">
+
+        <!-- PAGE: HOME -->
+        <div class="page active" id="page-home">
+
+            <!-- Hero -->
+            <section class="hero" id="hero">
+                <div class="container">
+                    <h1 class="display-large">
+                        <span class="hero-line">Africa has the talent.</span>
+                        <span class="hero-line">Infrastructure is what's missing.</span>
+                        <span class="hero-line">We build it.</span>
+                    </h1>
+                    <a href="#waitlist" class="quiet-cta">→ Join the Waitlist</a>
+                </div>
+            </section>
+
+            <!-- Contradiction -->
+            <section class="contradiction fade-section" id="problem">
+                <div class="container">
+                    <div class="contradiction-grid">
+                        <div>
+                            <span class="caption">The Contradiction</span>
+                            <h2 class="display-small" style="margin: 1rem 0 2rem;">Talent is everywhere. Scale is rare.</h2>
+                            <p class="body-large">Designers don't fail because they lack vision. They fail because the systems around them are broken.</p>
+                        </div>
+                        <div class="numbered-list">
+                            <div class="numbered-item">
+                                <div class="numbered-marker">01</div>
+                                <div class="numbered-content">
+                                    <h4>Informal Training</h4>
+                                    <p>Skills are passed down but never standardized, leaving designers without commercial knowledge.</p>
+                                </div>
+                            </div>
+                            <div class="numbered-item">
+                                <div class="numbered-marker">02</div>
+                                <div class="numbered-content">
+                                    <h4>Unreliable Production</h4>
+                                    <p>Without structured manufacturing, quality varies and deadlines are missed.</p>
+                                </div>
+                            </div>
+                            <div class="numbered-item">
+                                <div class="numbered-marker">03</div>
+                                <div class="numbered-content">
+                                    <h4>Absent Technology</h4>
+                                    <p>The tools that power modern fashion are out of reach for most African brands.</p>
+                                </div>
+                            </div>
+                            <div class="numbered-item">
+                                <div class="numbered-marker">04</div>
+                                <div class="numbered-content">
+                                    <h4>Markets Out of Reach</h4>
+                                    <p>Fragmented systems make it nearly impossible to access markets reliably.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pivot -->
+            <section class="pivot fade-section" id="pivot">
+                <div class="container">
+                    <div class="pivot-line">Creativity alone does not build industries.<br><span style="font-weight: 600;">Systems do.</span></div>
+                </div>
+            </section>
+
+            <!-- Pillars -->
+            <section class="pillars-short fade-section" id="pillars">
+                <div class="container">
+                    <span class="caption">The System</span>
+                    <h2 class="display-small" style="margin: 1rem 0;">One Ecosystem. Four Pillars.</h2>
+                    
+                    <div class="pillars-grid">
+                        <div class="pillar">
+                            <div class="pillar-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <h3>Human Capital</h3>
+                            <p>Skills must be standardised before scale is possible. We train fashion professionals to operate as commercial actors.</p>
+                            <a href="#" class="pillar-cta" data-page="solutions">Learn more →</a>
+                        </div>
+                        <div class="pillar">
+                            <div class="pillar-icon"><i class="fas fa-microchip"></i></div>
+                            <h3>Technology</h3>
+                            <p>Data removes guesswork. Trust follows. We digitize the entire value chain.</p>
+                            <a href="#" class="pillar-cta" data-page="solutions">Learn more →</a>
+                        </div>
+                        <div class="pillar">
+                            <div class="pillar-icon"><i class="fas fa-industry"></i></div>
+                            <h3>Manufacturing</h3>
+                            <p>Production must work—every time. From first samples to export volumes.</p>
+                            <a href="#" class="pillar-cta" data-page="solutions">Learn more →</a>
+                        </div>
+                        <div class="pillar">
+                            <div class="pillar-icon"><i class="fas fa-globe-africa"></i></div>
+                            <h3>Markets</h3>
+                            <p>Demand is meaningless without access. We create pathways to income.</p>
+                            <a href="#" class="pillar-cta" data-page="solutions">Learn more →</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Engine -->
+            <section class="engine-short fade-section" id="engine">
+                <div class="container">
+                    <span class="caption">The Engine</span>
+                    <h2 class="display-small" style="margin: 1rem 0 2rem; color: var(--white);">Fashion cannot scale without production that works.</h2>
+                    <p class="body-large" style="color: var(--gray-300); max-width: 600px;">We build manufacturing environments that support brands at every stage.</p>
+                    <a href="#" class="quiet-cta" style="color: var(--gray-400); border-color: var(--gray-600);" data-page="solutions">→ See our factory capabilities</a>
+                </div>
+            </section>
+
+            <!-- Mezer -->
+            <section class="mezer-short fade-section" id="mezer">
+                <div class="container">
+                    <div class="mezer-teaser">
+                        <div>
+                            <span class="caption">The Data Layer</span>
+                            <h2 class="display-small" style="margin: 1rem 0;">Mezer</h2>
+                            <p class="body-large">Measurement is where fashion breaks. So we fixed it.</p>
+                            <p style="margin: 1rem 0; color: var(--gray-600);">An AI-powered digital measurement platform that captures accurate body measurements using just a smartphone camera.</p>
+                            
+                            <div class="tech-features">
+                                <div class="tech-item"><i class="fas fa-ruler-combined"></i> AI Body Measurement</div>
+                                <div class="tech-item"><i class="fas fa-user-astronaut"></i> 3D Avatar & Virtual Try‑On</div>
+                                <div class="tech-item"><i class="fas fa-cube"></i> Digital Twin Versioning</div>
+                                <div class="tech-item"><i class="fas fa-robot"></i> Predictive Fit Analysis</div>
+                            </div>
+                            
+                            <div class="mezer-cta">
+                                <a href="#" data-page="solutions">Learn More →</a>
+                            </div>
+                        </div>
+                        <div class="mezer-visual">
+                            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&h=400&fit=crop&crop=center" alt="Mezer 3D Technology">
+                            <div class="overlay-icon"><i class="fas fa-3d"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Identity -->
+            <section class="identity fade-section" id="identity">
+                <div class="container">
+                    <div class="identity-block">
+                        <div class="identity-line">Design Shark is not a project.</div>
+                        <div class="identity-line">Not a phase.</div>
+                        <div class="identity-line">Not a moment.</div>
+                        <div class="identity-line" style="margin-top: 2rem;">It is infrastructure.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Waitlist -->
+            <section class="waitlist-section fade-section" id="waitlist">
+                <div class="container">
+                    <span class="caption">Early Access</span>
+                    <h2 class="display-small" style="margin: 1rem 0;">Join the Waitlist</h2>
+                    <p style="color: var(--gray-600); max-width: 500px; margin: 0 auto 0.5rem;">Be among the first to experience the Design Shark ecosystem. Exclusive perks for early adopters.</p>
+                    <form class="waitlist-form" id="waitlistForm">
+                        <label for="waitlistEmail" class="sr-only">Email address</label>
+                        <input type="email" id="waitlistEmail" placeholder="Enter your email" required />
+                        <button type="submit" class="btn-outline-pill">Secure My Spot</button>
+                    </form>
+                    <div class="waitlist-counter">
+                        <strong id="waitlistCount">1,247</strong> people have already joined.
+                    </div>
+                    <div style="margin-top: 0.8rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; font-size: 0.65rem; color: var(--gray-500);">
+                        <span><i class="fas fa-check-circle"></i> No spam</span>
+                        <span><i class="fas fa-lock"></i> Privacy guaranteed</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Invitation -->
+            <section class="invitation fade-section" id="contact">
+                <div class="container">
+                    <div class="invitation-grid">
+                        <div class="invitation-card">
+                            <div class="icon"><i class="fas fa-scroll"></i></div>
+                            <h3>For Designers</h3>
+                            <p>Build With Us — access training, production, technology, and markets.</p>
+                            <ul>
+                                <li>Standardised skill development</li>
+                                <li>Smart factory & production capacity</li>
+                                <li>Digital tools (3D, AI, IoT)</li>
+                                <li>Market access & export pathways</li>
+                            </ul>
+                            <div class="card-cta">
+                                <a href="#" class="btn-outline-pill" data-page="solutions" data-scroll="apply">Apply Now</a>
+                            </div>
+                        </div>
+                        <div class="invitation-card">
+                            <div class="icon"><i class="fas fa-handshake"></i></div>
+                            <h3>For Partners</h3>
+                            <p>Invest In Infrastructure — investors, development partners, institutions.</p>
+                            <ul>
+                                <li>Equity and strategic partnerships</li>
+                                <li>Co‑development of factory capacity</li>
+                                <li>Technology licensing & deployment</li>
+                                <li>Policy & ecosystem collaboration</li>
+                            </ul>
+                            <div class="card-cta">
+                                <a href="#" class="btn-outline-pill" data-page="investors">Invest With Us</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div><!-- /home -->
+
+        <!-- PAGE: SOLUTIONS (with Apply section integrated) -->
+        <div class="page" id="page-solutions">
+            <div class="container">
+                <span class="caption">Our Offerings</span>
+                <h1 class="display-small" style="margin: 0.5rem 0 1rem;">End‑to‑End Fashion Infrastructure</h1>
+                <p class="body-large" style="max-width: 640px; margin-bottom: 2rem;">From client discovery to delivery and beyond — we digitise the entire value chain.</p>
+                
+                <div class="solutions-grid-full">
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-user-check"></i></div>
+                        <h3>Client Profiling</h3>
+                        <p>Digital wardrobe, 3D body scanning, style DNA, and predictive styling.</p>
+                        <ul>
+                            <li>Unified client ID</li>
+                            <li>Measurement history</li>
+                            <li>AI‑powered recommendations</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-route"></i></div>
+                        <h3>Smart Fulfillment</h3>
+                        <p>Hub‑and‑spoke routing, IoT tracking, and just‑in‑time procurement.</p>
+                        <ul>
+                            <li>Faster turnaround times</li>
+                            <li>Real‑time visibility</li>
+                            <li>AI capacity routing</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-3d"></i></div>
+                        <h3>Digital Atelier</h3>
+                        <p>AR/VR fitting, co‑creation platform, and digital twin versioning.</p>
+                        <ul>
+                            <li>Virtual garment preview</li>
+                            <li>Co‑design with tailors</li>
+                            <li>Effortless re‑orders</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-coins"></i></div>
+                        <h3>Stitch Token</h3>
+                        <p>Blockchain‑based loyalty, exclusivity, and community governance.</p>
+                        <ul>
+                            <li>Earn via referrals and reviews</li>
+                            <li>Unlock rare fabrics and events</li>
+                            <li>Co‑design with master tailors</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-brain"></i></div>
+                        <h3>AI Intelligence</h3>
+                        <p>Predictive analytics for fit, demand, pricing, and client retention.</p>
+                        <ul>
+                            <li>Fit prediction</li>
+                            <li>Demand forecasting</li>
+                            <li>Automated insights</li>
+                        </ul>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Analytics &amp; Insights</h3>
+                        <p>Real‑time dashboards for ateliers, brands, and investors.</p>
+                        <ul>
+                            <li>KPIs and metrics</li>
+                            <li>Client sentiment</li>
+                            <li>Growth projections</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--gray-200);">
+                    <h3 class="display-small" style="font-size: 1.6rem; margin-bottom: 0.5rem;">The Engine Behind the Platform</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem;">
+                        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 8px;">
+                            <div style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-500); margin-bottom: 0.5rem;">Tier 1</div>
+                            <h4 style="font-size: 1.1rem; font-weight: 600;">Small-Scale Production</h4>
+                            <p style="color: var(--gray-600); font-size: 0.9rem;">For emerging designers. Sampling, pilot runs, market testing.</p>
+                        </div>
+                        <div style="background: var(--gray-100); padding: 1.5rem; border-radius: 8px;">
+                            <div style="font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-500); margin-bottom: 0.5rem;">Tier 2</div>
+                            <h4 style="font-size: 1.1rem; font-weight: 600;">Smart Garment Factory</h4>
+                            <p style="color: var(--gray-600); font-size: 0.9rem;">Export-quality, technology-enabled production at scale.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apply Section (integrated) -->
+                <div class="apply-section" id="apply">
+                    <span class="caption">Apply</span>
+                    <h2 class="display-small" style="margin: 0.5rem 0 1rem;">Build With Us</h2>
+                    <p class="body-large" style="max-width: 560px; margin-bottom: 2rem;">Designers, tailors, and fashion entrepreneurs — apply to join the Design Shark ecosystem and access training, production, technology, and markets.</p>
+                    
+                    <form class="apply-form" id="applyForm">
+                        <div class="form-group">
+                            <label for="applyName">Full Name</label>
+                            <input type="text" id="applyName" placeholder="e.g. Adeola Ogun" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="applyEmail">Email Address</label>
+                            <input type="email" id="applyEmail" placeholder="adeola@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="applyPhone">Phone Number</label>
+                            <input type="tel" id="applyPhone" placeholder="+234 800 123 4567">
+                        </div>
+                        <div class="form-group">
+                            <label for="applyBrand">Brand / Studio Name</label>
+                            <input type="text" id="applyBrand" placeholder="e.g. Ogun Atelier">
+                        </div>
+                        <div class="form-group">
+                            <label for="applyStage">Current Stage</label>
+                            <select id="applyStage">
+                                <option value="">Select your stage...</option>
+                                <option value="emerging">Emerging (0–2 years)</option>
+                                <option value="growing">Growing (2–5 years)</option>
+                                <option value="established">Established (5+ years)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="applyMessage">Tell us about your work and what you need</label>
+                            <textarea id="applyMessage" placeholder="What kind of support are you looking for? Training, production, technology, market access?"></textarea>
+                        </div>
+                        <div class="submit-row">
+                            <button type="submit" class="btn-outline-pill">Submit Application</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: TEAM -->
+        <div class="page team-page" id="page-team">
+            <div class="container">
+                <span class="caption">The Builders</span>
+                <h1 class="display-small" style="margin: 0.5rem 0 1rem;">The People Behind the Platform</h1>
+                <p class="body-large" style="max-width: 600px; margin-bottom: 2rem;">We are builders—of systems, of capacity, of futures.</p>
+                
+                <div class="team-tabs">
+                    <button class="tab-button active" data-tab="directors">Board of Directors</button>
+                    <button class="tab-button" data-tab="advisors">Board of Advisors</button>
+                </div>
+                
+                <div id="directorsGrid">
+                    <div class="team-grid-full">
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=140&h=140&fit=crop&crop=face" alt="Wole Akande"></div>
+                            <div class="member-name-full">Wole Akande</div>
+                            <div class="member-role-full">Chairman</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=140&h=140&fit=crop&crop=face" alt="Sally Julcit Bawa"></div>
+                            <div class="member-name-full">Sally Julcit Bawa</div>
+                            <div class="member-role-full">CEO, Director</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=140&h=140&fit=crop&crop=face" alt="Lulu Shabell"></div>
+                            <div class="member-name-full">Lulu Shabell</div>
+                            <div class="member-role-full">Director</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=140&h=140&fit=crop&crop=face" alt="Ky Dele"></div>
+                            <div class="member-name-full">Ky Dele</div>
+                            <div class="member-role-full">Director</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=140&h=140&fit=crop&crop=face" alt="Kelly-Ann Mostert"></div>
+                            <div class="member-name-full">Kelly-Ann Mostert</div>
+                            <div class="member-role-full">Director</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=140&h=140&fit=crop&crop=face" alt="Ibitola Turfah Adegbite"></div>
+                            <div class="member-name-full">Ibitola Turfah Adegbite</div>
+                            <div class="member-role-full">Director</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?w=140&h=140&fit=crop&crop=face" alt="Toyin Abiodun"></div>
+                            <div class="member-name-full">Toyin Abiodun</div>
+                            <div class="member-role-full">Director</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="advisorsGrid" class="hidden">
+                    <div class="team-grid-full">
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=140&h=140&fit=crop&crop=face" alt="Hajiya Nene Lanval"></div>
+                            <div class="member-name-full">Hajiya Nene Lanval</div>
+                            <div class="member-role-full">Chair</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1489424731084-a5d8b219a5bb?w=140&h=140&fit=crop&crop=face" alt="Chalya Shagaya"></div>
+                            <div class="member-name-full">Chalya Shagaya</div>
+                            <div class="member-role-full">Member</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=140&h=140&fit=crop&crop=face" alt="Dolapo Adedapo"></div>
+                            <div class="member-name-full">Dolapo Adedapo</div>
+                            <div class="member-role-full">Member</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=140&h=140&fit=crop&crop=face" alt="Segun Awolowo"></div>
+                            <div class="member-name-full">Segun Awolowo</div>
+                            <div class="member-role-full">Member</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=140&h=140&fit=crop&crop=face" alt="Toyin Adegbite-Moore"></div>
+                            <div class="member-name-full">Toyin Adegbite-Moore</div>
+                            <div class="member-role-full">Member</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=140&h=140&fit=crop&crop=face" alt="Irene Eketu"></div>
+                            <div class="member-name-full">Irene Eketu</div>
+                            <div class="member-role-full">Member</div>
+                        </div>
+                        <div class="team-member-full">
+                            <div class="member-image-full"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=140&h=140&fit=crop&crop=face" alt="Bibi Olufore"></div>
+                            <div class="member-name-full">Bibi Olufore</div>
+                            <div class="member-role-full">Member</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="advisors-note">
+                    <p><strong>Advisory Board Chair:</strong> Hajiya Nene Lanval</p>
+                    <p style="margin-top: 0.3rem;">The Board of Advisors provides strategic guidance on policy, investment, and industry partnerships.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: INVESTORS -->
+        <div class="page" id="page-investors">
+            <div class="container">
+                <span class="caption">Investment Opportunity</span>
+                <h1 class="display-small" style="margin: 0.5rem 0 1rem;">Build the Infrastructure. <span class="text-navy">Invest in the Future.</span></h1>
+                <p class="body-large" style="max-width: 640px; margin-bottom: 2rem;">Design Shark International is building the systems that African fashion needs to scale. We invite strategic partners and investors to join us.</p>
+                
+                <div class="investor-grid">
+                    <div class="investor-card">
+                        <div class="number">$1.5M</div>
+                        <div class="stat-label">Seed Round</div>
+                        <p style="margin-top: 0.5rem;">Targeting investment to scale our technology platform, expand the smart factory, and grow our talent pipeline.</p>
+                    </div>
+                    <div class="investor-card">
+                        <div class="number">40%</div>
+                        <div class="stat-label">Faster Turnaround</div>
+                        <p style="margin-top: 0.5rem;">Early pilot data shows significant improvement in production efficiency and client satisfaction.</p>
+                    </div>
+                    <div class="investor-card">
+                        <div class="number">8</div>
+                        <div class="stat-label">Pilot Ateliers</div>
+                        <p style="margin-top: 0.5rem;">Flagship partners including Mai Atafo, Tiffany Amber, and Deola Sagoe are already on board.</p>
+                    </div>
+                    <div class="investor-card">
+                        <div class="number">1,247</div>
+                        <div class="stat-label">Waitlist Members</div>
+                        <p style="margin-top: 0.5rem;">Growing demand from designers, ateliers, and clients across Nigeria and beyond.</p>
+                    </div>
+                </div>
+                
+                <!-- Use of Funds -->
+                <div class="use-of-funds">
+                    <h3>Use of Funds</h3>
+                    <div class="funds-grid">
+                        <div class="fund-item">
+                            <span class="fund-label">Product Development</span>
+                            <span class="fund-value">40%</span>
+                        </div>
+                        <div class="fund-item">
+                            <span class="fund-label">Talent Acquisition</span>
+                            <span class="fund-value">30%</span>
+                        </div>
+                        <div class="fund-item">
+                            <span class="fund-label">Marketing & Partnerships</span>
+                            <span class="fund-value">20%</span>
+                        </div>
+                        <div class="fund-item">
+                            <span class="fund-label">Operations</span>
+                            <span class="fund-value">10%</span>
+                        </div>
+                    </div>
+                    <div class="fund-total">
+                        <span class="total-label">Total</span>
+                        <span class="total-value">100%</span>
+                    </div>
+                </div>
+                
+                <div class="investor-cta">
+                    <a href="mailto:info@designsharkinternational.com"><i class="fas fa-envelope"></i> Request Investor Deck</a>
+                    <div class="note">All inquiries treated with confidentiality.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE: CASE STUDIES -->
+        <div class="page" id="page-case-studies">
+            <div class="container">
+                <span class="caption">Proof of Impact</span>
+                <h1 class="display-small" style="margin: 0.5rem 0 1rem;">Case Studies</h1>
+                <p class="body-large" style="max-width: 640px; margin-bottom: 2rem;">Real results from our pilot program with leading Nigerian fashion houses.</p>
+                
+                <div class="case-grid">
+                    <div class="case-card">
+                        <div class="case-metric">-45%</div>
+                        <div class="case-label">Transaction Turnaround</div>
+                        <p style="margin-top: 0.5rem; color: var(--gray-600); font-size: 0.9rem;">Reduced deal cycle from 120 days to 65 days for pilot partners.</p>
+                        <blockquote>"Our production timeline has been cut by nearly half. The system actually works."</blockquote>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-metric">-70%</div>
+                        <div class="case-label">Document Errors</div>
+                        <p style="margin-top: 0.5rem; color: var(--gray-600); font-size: 0.9rem;">Digital measurement and routing have dramatically reduced manual errors.</p>
+                        <blockquote>"We used to lose 1 in 4 orders to measurement mistakes. Now it's nearly zero."</blockquote>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-metric">+32%</div>
+                        <div class="case-label">Client Satisfaction</div>
+                        <p style="margin-top: 0.5rem; color: var(--gray-600); font-size: 0.9rem;">Clients report significantly higher satisfaction with fit and delivery.</p>
+                        <blockquote>"My clients keep coming back. They trust the process now."</blockquote>
+                    </div>
+                    <div class="case-card">
+                        <div class="case-metric">+28%</div>
+                        <div class="case-label">Conversion Rate</div>
+                        <p style="margin-top: 0.5rem; color: var(--gray-600); font-size: 0.9rem;">Better fitting garments lead to higher repeat purchase rates.</p>
+                        <blockquote>"Sales are up. Returns are down. It's a game changer."</blockquote>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem; padding: 2rem; background: var(--gray-100); border-radius: 8px; text-align: center;">
+                    <h3 style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem;">Pilot Partners</h3>
+                    <p style="color: var(--gray-600);">Mai Atafo · Tiffany Amber · Deola Sagoe · Orange Culture · Lisa Folawiyo</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--gray-500);">8 flagship ateliers · 127 active clients · 342 orders fulfilled</p>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end pages-wrapper -->
+
+    <!-- ================================================================
+         FOOTER
+    ================================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 style="font-family: var(--font-heading); font-weight: 600; margin-bottom: 0.5rem;">Design Shark International</h3>
+                    <p style="color: var(--gray-400); font-size: 0.85rem;">Building the infrastructure Africa's fashion industry needs to scale.</p>
+                    <p style="margin-top: 0.5rem;"><a href="#waitlist" class="footer-waitlist-link">→ Join the Waitlist</a></p>
+                </div>
+                <div>
+                    <h4>Visit</h4>
+                    <div class="footer-contact-item">
+                        <div class="value">9b Crown Court Estate 1, Oniru, Victoria Island, Lagos</div>
+                    </div>
+                    <div class="footer-contact-item" style="margin-top: 0.8rem;">
+                        <div class="label">Email</div>
+                        <div class="value"><a href="mailto:info@designsharkinternational.com">info@designsharkinternational.com</a></div>
+                    </div>
+                </div>
+                <div>
+                    <h4>Follow</h4>
+                    <div class="footer-social">
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <div style="margin-top: 1rem; font-size: 0.75rem; color: var(--gray-500);">
+                        <i class="fas fa-shield"></i> NDPR · GDPR
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 Design Shark International · All rights reserved.
+                <span style="margin: 0 0.5rem;">·</span>
+                Registered Nigeria & Norway
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script>
         (function() {
             'use strict';
 
-            function toast(msg, type) {
-                const el = document.createElement('div');
-                el.className = 'toast' + (type ? ' ' + type : '');
-                el.textContent = msg;
-                document.body.appendChild(el);
-                setTimeout(() => { el.style.opacity = '0';
-                    el.style.transition = 'opacity 0.3s';
-                    setTimeout(() => el.remove(), 400); }, 2600);
-            }
+            // ---- SCROLL PROGRESS ----
+            window.addEventListener('scroll', function() {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                document.getElementById('scrollProgress').style.width = scrolled + '%';
 
-            const navBtns = document.querySelectorAll('.nav-btn');
-            const tabs = document.querySelectorAll('.tab');
-            navBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    navBtns.forEach(b => b.classList.remove('active'));
-                    this.classList.add('active');
-                    tabs.forEach(t => t.classList.remove('active'));
-                    document.getElementById('tab-' + this.dataset.tab).classList.add('active');
-                    if (this.dataset.tab === 'avatar' && !avatarInit) initAvatar();
-                });
-            });
-
-            let measurements = [],
-                profiles = [],
-                orders = [],
-                tokenTxs = [];
-            let tokenBalance = 2450,
-                nextProfileId = 1,
-                nextOrderId = 1;
-
-            function load() {
-                try {
-                    const r = localStorage.getItem('dshark_tools');
-                    if (r) { const d = JSON.parse(r);
-                        measurements = d.measurements || [];
-                        profiles = d.profiles || [];
-                        orders = d.orders || [];
-                        tokenBalance = d.tokenBalance || 2450;
-                        tokenTxs = d.tokenTxs || [];
-                        nextProfileId = d.nextProfileId || 1;
-                        nextOrderId = d.nextOrderId || 1; }
-                } catch (_) {}
-            }
-
-            function save() {
-                localStorage.setItem('dshark_tools', JSON.stringify({ measurements, profiles, orders, tokenBalance,
-                    tokenTxs, nextProfileId, nextOrderId }));
-                const ind = document.getElementById('dataIndicator');
-                if (ind) { ind.style.display = 'inline';
-                    clearTimeout(ind._t);
-                    ind._t = setTimeout(() => { ind.style.display = 'none'; }, 2000); }
-            }
-            load();
-
-            if (!profiles.length) {
-                profiles = [
-                    { id: nextProfileId++, name: 'Aisha Bello', email: 'aisha@example.com', phone: '+234 800 123 4567',
-                        style: 'Modern', location: 'Lagos', chest: 98, waist: 82 },
-                    { id: nextProfileId++, name: 'Chidi Okonkwo', email: 'chidi@example.com', phone: '+234 800 234 5678',
-                        style: 'Classic', location: 'Abuja', chest: 108, waist: 92 }
-                ];
-                save();
-            }
-            if (!orders.length) {
-                orders = [
-                    { id: nextOrderId++, client: 'Aisha Bello', garment: 'Agbada', status: 'Completed',
-                    eta: '3 days' },
-                    { id: nextOrderId++, client: 'Chidi Okonkwo', garment: 'Suit', status: 'In Progress',
-                        eta: '7 days' },
-                    { id: nextOrderId++, client: 'Aisha Bello', garment: 'Dress', status: 'Pending', eta: '10 days' }
-                ];
-                save();
-            }
-            if (!tokenTxs.length) {
-                tokenTxs = [
-                    { type: 'Mint', amount: 1000, from: 'Contract', to: '0x7F4...3A9B', status: 'Completed' },
-                    { type: 'Referral', amount: 50, from: 'Referral', to: '0x7F4...3A9B', status: 'Completed' }
-                ];
-                save();
-            }
-
-            function renderOrders() {
-                const tbody = document.getElementById('orderTable');
-                const total = document.getElementById('atelierTotal');
-                const pending = document.getElementById('atelierPending');
-                const done = document.getElementById('atelierDone');
-                const count = document.getElementById('orderCount');
-                if (!orders.length) {
-                    tbody.innerHTML =
-                        `<tr><td colspan="5" class="text-sm text-soft" style="text-align:center;">No orders.</td></tr>`;
+                const backToTop = document.getElementById('backToTop');
+                if (winScroll > 500) {
+                    backToTop.classList.add('visible');
                 } else {
-                    let html = '';
-                    orders.forEach(o => {
-                        const cls = o.status === 'Pending' ? 'pending' : o.status === 'In Progress' ?
-                            'progress' : 'done';
-                        html += `
-                            <tr>
-                                <td>${o.client}</td>
-                                <td>${o.garment}</td>
-                                <td><span class="status ${cls}">${o.status}</span></td>
-                                <td>${o.eta}</td>
-                                <td>
-                                    <div class="flex gap-sm">
-                                        <button class="btn btn-sm update-order" data-id="${o.id}" data-status="In Progress">→</button>
-                                        <button class="btn btn-sm btn-solid update-order" data-id="${o.id}" data-status="Completed">✓</button>
-                                        <button class="btn btn-sm btn-danger delete-order" data-id="${o.id}"><i class="fas fa-trash"></i></button>
-                                    </div>
-                                </td>
-                            </tr>
-                        `;
-                    });
-                    tbody.innerHTML = html;
-                    tbody.querySelectorAll('.update-order').forEach(b => {
-                        b.addEventListener('click', function() {
-                            const id = +this.dataset.id,
-                                st = this.dataset.status;
-                            const o = orders.find(x => x.id === id);
-                            if (o) { o.status = st;
-                                save();
-                                renderOrders();
-                                toast('Order updated', 'success'); }
-                        });
-                    });
-                    tbody.querySelectorAll('.delete-order').forEach(b => {
-                        b.addEventListener('click', function() {
-                            const id = +this.dataset.id;
-                            orders = orders.filter(x => x.id !== id);
-                            save();
-                            renderOrders();
-                            toast('Order deleted', 'error');
-                        });
-                    });
+                    backToTop.classList.remove('visible');
                 }
-                total.textContent = orders.length;
-                pending.textContent = orders.filter(o => o.status !== 'Completed').length;
-                done.textContent = orders.filter(o => o.status === 'Completed').length;
-                count.textContent = orders.length;
-            }
 
-            function renderProfiles() {
-                const c = document.getElementById('profileList');
-                const cnt = document.getElementById('profileCount');
-                if (!profiles.length) { c.innerHTML = `<p class="text-sm text-soft">No profiles yet.</p>`; } else {
-                    let html = '';
-                    profiles.forEach(p => {
-                        html += `
-                            <div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-xs) 0;border-bottom:1px solid var(--color-border-light);">
-                                <div>
-                                    <strong style="font-size:var(--text-xs);">${p.name}</strong>
-                                    <span class="badge" style="background:var(--color-bg);font-size:var(--text-3xs);margin-left:var(--space-xs);">${p.style}</span>
-                                    <div style="font-size:var(--text-3xs);color:var(--color-text-soft);margin-top:var(--space-2xs);">${p.location} · Chest ${p.chest||'—'}cm</div>
-                                </div>
-                                <div class="flex gap-sm">
-                                    <button class="btn btn-gold btn-sm load-profile" data-id="${p.id}"><i class="fas fa-cube"></i></button>
-                                    <button class="btn btn-danger btn-sm delete-profile" data-id="${p.id}"><i class="fas fa-trash"></i></button>
-                                </div>
-                            </div>
-                        `;
-                    });
-                    c.innerHTML = html;
-                    c.querySelectorAll('.delete-profile').forEach(b => {
-                        b.addEventListener('click', function() {
-                            const id = +this.dataset.id;
-                            profiles = profiles.filter(p => p.id !== id);
-                            save();
-                            renderProfiles();
-                            toast('Profile deleted', 'error');
-                        });
-                    });
-                    c.querySelectorAll('.load-profile').forEach(b => {
-                        b.addEventListener('click', function() {
-                            const id = +this.dataset.id;
-                            const p = profiles.find(x => x.id === id);
-                            if (!p) return;
-                            document.getElementById('sliderChest').value = p.chest || 98;
-                            document.getElementById('sliderWaist').value = p.waist || 82;
-                            document.getElementById('sliderHip').value = p.hip || 104;
-                            document.getElementById('sliderInseam').value = p.inseam || 78;
-                            document.getElementById('valChest').textContent = p.chest || 98;
-                            document.getElementById('valWaist').textContent = p.waist || 82;
-                            document.getElementById('valHip').textContent = p.hip || 104;
-                            document.getElementById('valInseam').textContent = p.inseam || 78;
-                            if (avatarInit) buildAvatar(p.chest || 98, p.waist || 82, p.hip || 104, p.inseam ||
-                                78);
-                            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove(
-                                'active'));
-                            document.querySelector('[data-tab="avatar"]').classList.add('active');
-                            tabs.forEach(t => t.classList.remove('active'));
-                            document.getElementById('tab-avatar').classList.add('active');
-                            if (!avatarInit) initAvatar();
-                            toast('Profile loaded into avatar');
-                        });
-                    });
-                }
-                cnt.textContent = profiles.length;
-            }
-
-            function renderMeasurements() {
-                const c = document.getElementById('measureHistory');
-                const last = document.getElementById('measureLast');
-                if (!measurements.length) { c.innerHTML = `<p class="text-sm text-soft">No measurements yet.</p>`;
-                    last.textContent = 'Never'; } else {
-                    let html = '';
-                    measurements.slice().reverse().forEach((m, i) => {
-                        html +=
-                            `<div style="display:flex;justify-content:space-between;align-items:center;padding:var(--space-2xs) 0;border-bottom:1px solid var(--color-border-light);font-size:var(--text-2xs);">
-                                <span>${m.date}</span>
-                                <span class="text-soft">C:${m.chest} W:${m.waist} H:${m.hip} I:${m.inseam}</span>
-                                <button class="btn btn-danger btn-sm delete-measure" data-idx="${i}"><i class="fas fa-trash"></i></button>
-                            </div>`;
-                    });
-                    c.innerHTML = html;
-                    c.querySelectorAll('.delete-measure').forEach(b => {
-                        b.addEventListener('click', function() {
-                            const idx = +this.dataset.idx;
-                            measurements.splice(idx, 1);
-                            save();
-                            renderMeasurements();
-                            toast('Measurement deleted', 'error');
-                        });
-                    });
-                    last.textContent = measurements[measurements.length - 1].date;
-                }
-            }
-
-            function renderToken() {
-                document.getElementById('tokenBalance').innerHTML =
-                    `${tokenBalance.toLocaleString()} <small>STCH</small>`;
-                const tbody = document.getElementById('tokenTxTable');
-                if (!tokenTxs.length) {
-                    tbody.innerHTML =
-                        `<tr><td colspan="4" class="text-sm text-soft" style="text-align:center;">No transactions.</td></tr>`;
+                const nav = document.getElementById('mainNav');
+                if (winScroll > 50) {
+                    nav.classList.add('scrolled');
                 } else {
-                    let html = '';
-                    tokenTxs.slice().reverse().forEach(tx => {
-                        const sc = tx.status === 'Completed' ? 'done' : 'pending';
-                        html += `
-                            <tr>
-                                <td><span class="badge" style="background:var(--color-bg);">${tx.type}</span></td>
-                                <td>${tx.amount > 0 ? '+' : ''}${tx.amount} STCH</td>
-                                <td class="text-sm text-soft">${tx.from||'—'} → ${tx.to||'—'}</td>
-                                <td><span class="status ${sc}">${tx.status}</span></td>
-                            </tr>
-                        `;
-                    });
-                    tbody.innerHTML = html;
-                }
-                document.getElementById('patronProgress').style.width = Math.min(100, (tokenBalance / 1000) * 100) +
-                    '%';
-                document.getElementById('legendProgress').style.width = Math.min(100, (tokenBalance / 5000) * 100) +
-                '%';
-                document.getElementById('patronLabel').textContent = tokenBalance >= 1000 ?
-                    `${tokenBalance.toLocaleString()} / 1,000 — Unlocked ✓` :
-                    `${tokenBalance.toLocaleString()} / 1,000 — ${Math.round((tokenBalance/1000)*100)}%`;
-                document.getElementById('legendLabel').textContent = tokenBalance >= 5000 ?
-                    `${tokenBalance.toLocaleString()} / 5,000 — Unlocked ✓` :
-                    `${tokenBalance.toLocaleString()} / 5,000 — ${Math.round((tokenBalance/5000)*100)}% complete`;
-            }
-
-            function addTx(type, amt, from, to) { tokenTxs.push({ type, amount: amt, from, to, status: 'Completed' });
-                save();
-                renderToken(); }
-
-            // ---- MEASURE ----
-            document.getElementById('measureBtn').addEventListener('click', function() {
-                const file = document.getElementById('measureUpload');
-                if (!file.files || !file.files[0]) { toast('Upload a photo first.', 'error'); return; }
-                const chest = Math.round(70 + Math.random() * 50),
-                    waist = Math.round(60 + Math.random() * 40),
-                    hip = Math.round(70 + Math.random() * 50),
-                    inseam = Math.round(60 + Math.random() * 30),
-                    shoulder = Math.round(30 + Math.random() * 20),
-                    neck = Math.round(25 + Math.random() * 15);
-                document.getElementById('mChest').textContent = chest;
-                document.getElementById('mWaist').textContent = waist;
-                document.getElementById('mHip').textContent = hip;
-                document.getElementById('mInseam').textContent = inseam;
-                document.getElementById('mShoulder').textContent = shoulder;
-                document.getElementById('mNeck').textContent = neck;
-                document.getElementById('measureInsight').classList.remove('hidden');
-                document.getElementById('applyToAvatarBtn').classList.remove('hidden');
-                measurements.push({ date: new Date().toISOString().slice(0, 10), chest, waist, hip, inseam,
-                    shoulder, neck });
-                save();
-                renderMeasurements();
-                toast('Measurements extracted!', 'success');
-                window._lastMeasure = { chest, waist, hip, inseam };
-            });
-
-            document.getElementById('applyToAvatarBtn').addEventListener('click', function() {
-                const m = window._lastMeasure;
-                if (!m) return;
-                document.getElementById('sliderChest').value = m.chest;
-                document.getElementById('sliderWaist').value = m.waist;
-                document.getElementById('sliderHip').value = m.hip;
-                document.getElementById('sliderInseam').value = m.inseam;
-                document.getElementById('valChest').textContent = m.chest;
-                document.getElementById('valWaist').textContent = m.waist;
-                document.getElementById('valHip').textContent = m.hip;
-                document.getElementById('valInseam').textContent = m.inseam;
-                if (avatarInit) buildAvatar(m.chest, m.waist, m.hip, m.inseam);
-                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-                document.querySelector('[data-tab="avatar"]').classList.add('active');
-                tabs.forEach(t => t.classList.remove('active'));
-                document.getElementById('tab-avatar').classList.add('active');
-                if (!avatarInit) initAvatar();
-                toast('Measurements applied to avatar');
-            });
-
-            document.getElementById('measureUpload').addEventListener('change', function() {
-                if (this.files && this.files[0]) {
-                    const r = new FileReader();
-                    r.onload = function(e) { document.getElementById('measurePreview').innerHTML =
-                            `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;" />`; };
-                    r.readAsDataURL(this.files[0]);
+                    nav.classList.remove('scrolled');
                 }
             });
 
-            document.getElementById('clearMeasurements').addEventListener('click', function() {
-                measurements = [];
-                save();
-                renderMeasurements();
-                toast('Measurements cleared', 'error');
+            // ---- BACK TO TOP ----
+            document.getElementById('backToTop').addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
-            // ---- 3D AVATAR ----
-            let scene, camera, renderer, controls, avatarGroup, garmentMesh;
-            let avatarInit = false;
-            const container = document.getElementById('avatarContainer');
-
-            function initAvatar() {
-                if (avatarInit) return;
-                const w = container.clientWidth || 400,
-                    h = container.clientHeight || 280;
-                scene = new THREE.Scene();
-                scene.background = new THREE.Color(0x0a0f1a);
-                camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
-                camera.position.set(3, 2.5, 5);
-                camera.lookAt(0, 0.5, 0);
-                renderer = new THREE.WebGLRenderer({ antialias: true });
-                renderer.setSize(w, h);
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-                renderer.shadowMap.enabled = true;
-                container.appendChild(renderer.domElement);
-                const amb = new THREE.AmbientLight(0x404060, 0.4);
-                scene.add(amb);
-                const dir = new THREE.DirectionalLight(0xffeedd, 0.8);
-                dir.position.set(4, 6, 4);
-                dir.castShadow = true;
-                scene.add(dir);
-                const rim = new THREE.DirectionalLight(0x8888ff, 0.3);
-                rim.position.set(-3, 2, -4);
-                scene.add(rim);
-                controls = new THREE.OrbitControls(camera, renderer.domElement);
-                controls.enableDamping = true;
-                controls.dampingFactor = 0.08;
-                controls.autoRotate = true;
-                controls.autoRotateSpeed = 0.5;
-                controls.target.set(0, 0.8, 0);
-                const grid = new THREE.GridHelper(4, 10, 0x888888, 0x334466);
-                grid.position.y = -0.5;
-                scene.add(grid);
-                avatarGroup = new THREE.Group();
-                scene.add(avatarGroup);
-                buildAvatar(98, 82, 104, 78);
-                avatarInit = true;
-                animateAvatar();
-                window.addEventListener('resize', () => {
-                    if (!avatarInit) return;
-                    const w2 = container.clientWidth || 400,
-                        h2 = container.clientHeight || 280;
-                    camera.aspect = w2 / h2;
-                    camera.updateProjectionMatrix();
-                    renderer.setSize(w2, h2);
-                });
-            }
-
-            function buildAvatar(chest, waist, hip, inseam) {
-                while (avatarGroup.children.length) { const c = avatarGroup.children[0];
-                    c.geometry && c.geometry.dispose();
-                    c.material && c.material.dispose();
-                    avatarGroup.remove(c); }
-                const mat = new THREE.MeshStandardMaterial({ color: 0x8b7a6a, metalness: 0.05, roughness: 0.7 });
-                const torso = new THREE.Mesh(new THREE.CylinderGeometry(chest / 80, hip / 80, 0.9, 12), mat);
-                torso.position.y = 0.9;
-                torso.castShadow = true;
-                avatarGroup.add(torso);
-                const head = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 16), mat);
-                head.position.y = 1.55;
-                head.castShadow = true;
-                avatarGroup.add(head);
-                const armGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.6, 8);
-                const lArm = new THREE.Mesh(armGeo, mat);
-                lArm.position.set(-chest / 70, 1.0, 0);
-                lArm.rotation.z = 0.3;
-                lArm.castShadow = true;
-                avatarGroup.add(lArm);
-                const rArm = new THREE.Mesh(armGeo, mat);
-                rArm.position.set(chest / 70, 1.0, 0);
-                rArm.rotation.z = -0.3;
-                rArm.castShadow = true;
-                avatarGroup.add(rArm);
-                const legGeo = new THREE.CylinderGeometry(0.1, 0.08, inseam / 60, 8);
-                const lLeg = new THREE.Mesh(legGeo, mat);
-                lLeg.position.set(-0.18, 0.1, 0);
-                lLeg.castShadow = true;
-                avatarGroup.add(lLeg);
-                const rLeg = new THREE.Mesh(legGeo, mat);
-                rLeg.position.set(0.18, 0.1, 0);
-                rLeg.castShadow = true;
-                avatarGroup.add(rLeg);
-                document.getElementById('fitChest').textContent = chest;
-                document.getElementById('fitWaist').textContent = waist;
-                document.getElementById('fitHip').textContent = hip;
-                document.getElementById('fitInseam').textContent = inseam;
-            }
-
-            let currentGarment = 'none',
-                currentColor = '#1a1a2e';
-
-            function applyGarment(type, color) {
-                if (garmentMesh) { scene.remove(garmentMesh);
-                    garmentMesh.geometry.dispose();
-                    garmentMesh.material.dispose();
-                    garmentMesh = null; }
-                if (type === 'none') { document.getElementById('avatarFitLabel').textContent = 'No garment';
-                    document.getElementById('avatarFitVerdict').textContent = 'select a garment to preview';
-                    document.getElementById('avatarFitVerdict').style.color = 'var(--color-text-soft)'; return; }
-                const c = new THREE.Color(color);
-                let geo;
-                if (type === 'jacket') geo = new THREE.CylinderGeometry(0.8, 0.7, 0.9, 8);
-                else if (type === 'dress') geo = new THREE.CylinderGeometry(0.6, 0.9, 1.0, 8);
-                else geo = new THREE.CylinderGeometry(0.7, 0.6, 0.8, 8);
-                const mat2 = new THREE.MeshStandardMaterial({ color: c, metalness: 0.2, roughness: 0.5,
-                    transparent: true, opacity: 0.85, side: THREE.DoubleSide });
-                garmentMesh = new THREE.Mesh(geo, mat2);
-                garmentMesh.position.y = 0.8;
-                scene.add(garmentMesh);
-                document.getElementById('avatarFitLabel').textContent = type.charAt(0).toUpperCase() + type.slice(
-                    1);
-                document.getElementById('avatarFitVerdict').textContent = 'fits well';
-                document.getElementById('avatarFitVerdict').style.color = 'var(--color-success)';
-            }
-
-            function animateAvatar() {
-                if (!avatarInit) return;
-                requestAnimationFrame(animateAvatar);
-                controls.update();
-                renderer.render(scene, camera);
-            }
-
-            document.getElementById('applyAvatar').addEventListener('click', function() {
-                const chest = +document.getElementById('sliderChest').value,
-                    waist = +document.getElementById('sliderWaist').value,
-                    hip = +document.getElementById('sliderHip').value,
-                    inseam = +document.getElementById('sliderInseam').value;
-                buildAvatar(chest, waist, hip, inseam);
-                if (currentGarment !== 'none') applyGarment(currentGarment, currentColor);
-                toast('Avatar updated', 'success');
-            });
-
-            document.querySelectorAll('#sliderChest,#sliderWaist,#sliderHip,#sliderInseam').forEach(s => {
-                s.addEventListener('input', function() {
-                    document.getElementById('val' + this.id.replace('slider', '')).textContent = this
-                        .value;
-                });
-            });
-
-            document.getElementById('gJacket').addEventListener('click', function() { currentGarment = 'jacket';
-                applyGarment('jacket', '#1a1a2e'); });
-            document.getElementById('gDress').addEventListener('click', function() { currentGarment = 'dress';
-                applyGarment('dress', '#2d2d2d'); });
-            document.getElementById('gSuit').addEventListener('click', function() { currentGarment = 'suit';
-                applyGarment('suit', '#1a1a2e'); });
-            document.getElementById('gNone').addEventListener('click', function() { currentGarment = 'none';
-                applyGarment('none'); });
-
-            // ---- ATELIER ----
-            document.getElementById('addOrder').addEventListener('click', function() {
-                const names = ['Aisha Bello', 'Chidi Okonkwo', 'Zainab Bello', 'Oluwaseun Adeyemi', 'Grace Eze'];
-                const garments = ['Agbada', 'Dress', 'Suit', 'Kaftan', 'Jacket', 'Aso Oke Gown'];
-                const statuses = ['Pending', 'In Progress', 'Review'];
-                orders.push({
-                    id: nextOrderId++,
-                    client: names[Math.floor(Math.random() * names.length)],
-                    garment: garments[Math.floor(Math.random() * garments.length)],
-                    status: statuses[Math.floor(Math.random() * statuses.length)],
-                    eta: Math.floor(Math.random() * 14) + 3 + ' days'
-                });
-                save();
-                renderOrders();
-                toast('Sample order added', 'success');
-            });
-
-            // ---- AI Demand Simulation ----
-            let demandChart = null;
-
-            function initDemandChart() {
-                const ctx = document.getElementById('demandChart').getContext('2d');
-                demandChart = new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                        datasets: [{
-                            label: 'Agbada',
-                            data: [12, 18, 15, 22, 28, 34],
-                            borderColor: '#0a1628',
-                            backgroundColor: 'rgba(10,22,40,0.05)',
-                            tension: 0.3,
-                            fill: true,
-                            pointRadius: 3,
-                            pointBackgroundColor: '#0a1628'
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: { legend: { labels: { color: '#888', font: { size: 9 }, usePointStyle: true,
-                                    padding: 16 } } },
-                        scales: {
-                            y: { beginAtZero: true, ticks: { color: '#888', font: { size: 8 } },
-                            grid: { color: 'rgba(0,0,0,0.04)' } },
-                            x: { ticks: { color: '#888', font: { size: 8 } }, grid: { display: false } }
-                        }
+            // ---- IDENTITY REVEAL ----
+            const identityLines = document.querySelectorAll('.identity-line');
+            const identityObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
                     }
                 });
+            }, { threshold: 0.4 });
+            identityLines.forEach(line => identityObserver.observe(line));
+
+            // ---- FADE SECTIONS ----
+            const fadeSections = document.querySelectorAll('.fade-section');
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15 });
+            fadeSections.forEach(section => fadeObserver.observe(section));
+
+            // ---- PAGE ROUTING ----
+            const pages = {
+                solutions: document.getElementById('page-solutions'),
+                team: document.getElementById('page-team'),
+                investors: document.getElementById('page-investors'),
+                'case-studies': document.getElementById('page-case-studies')
+            };
+            const homePage = document.getElementById('page-home');
+            let scrollTarget = null;
+
+            function navigateTo(pageId, scrollToId) {
+                // Hide all pages
+                homePage.classList.remove('active');
+                Object.values(pages).forEach(p => p.classList.remove('active'));
+
+                if (pageId === 'home') {
+                    homePage.classList.add('active');
+                    // update active nav link
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    document.querySelector('.nav-link[href="#hero"]')?.classList.add('active');
+                } else if (pages[pageId]) {
+                    pages[pageId].classList.add('active');
+                    document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                    document.querySelector(`.nav-link[data-page="${pageId}"]`)?.classList.add('active');
+                    if (scrollToId) {
+                        scrollTarget = scrollToId;
+                    }
+                }
+                document.getElementById('mobileMenuOverlay').classList.remove('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                // Scroll to anchored section after page transition
+                if (scrollTarget) {
+                    setTimeout(() => {
+                        const targetEl = document.getElementById(scrollTarget);
+                        if (targetEl) {
+                            const navHeight = document.getElementById('mainNav').offsetHeight;
+                            const targetPos = targetEl.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+                            window.scrollTo({ top: targetPos, behavior: 'smooth' });
+                        }
+                        scrollTarget = null;
+                    }, 400);
+                }
             }
 
-            document.getElementById('simulateDemand').addEventListener('click', function() {
-                const garment = document.getElementById('demandGarment').value;
-                const data = Array.from({ length: 6 }, () => Math.round(10 + Math.random() * 40));
-                demandChart.data.datasets[0].label = garment;
-                demandChart.data.datasets[0].data = data;
-                demandChart.update();
-                const pct = Math.round(Math.random() * 30 + 5);
-                document.getElementById('demandInsight').innerHTML =
-                    `<i class="fas fa-bullseye"></i> <strong>+${pct}%</strong> projected for ${garment} next quarter`;
-                toast(`Demand simulated for ${garment}`, 'success');
-            });
-
-            // ---- TOKEN ----
-            document.getElementById('mintTokens').addEventListener('click', function() {
-                tokenBalance += 100;
-                addTx('Mint', 100, 'Contract', '0x7F4...3A9B');
-                toast('Minted 100 STCH', 'success');
-            });
-            document.getElementById('transferTokens').addEventListener('click', function() {
-                if (tokenBalance < 50) { toast('Insufficient balance', 'error'); return; }
-                tokenBalance -= 50;
-                addTx('Transfer', -50, '0x7F4...3A9B', '0x9B3...2C5D');
-                toast('Transferred 50 STCH');
-            });
-            document.getElementById('earnReferral').addEventListener('click', function() {
-                tokenBalance += 50;
-                addTx('Referral', 50, 'Referral', '0x7F4...3A9B');
-                toast('+50 STCH — Referral', 'success');
-            });
-            document.getElementById('earnReview').addEventListener('click', function() {
-                tokenBalance += 25;
-                addTx('Review', 25, 'Review', '0x7F4...3A9B');
-                toast('+25 STCH — Review', 'success');
-            });
-            document.getElementById('earnAdoption').addEventListener('click', function() {
-                tokenBalance += 100;
-                addTx('Adoption', 100, 'Adoption', '0x7F4...3A9B');
-                toast('+100 STCH — Adoption', 'success');
-            });
-
-            // ---- PROFILE ----
-            document.getElementById('profileForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-                const name = document.getElementById('profileName').value.trim();
-                if (!name) { toast('Enter a name.', 'error'); return; }
-                profiles.push({
-                    id: nextProfileId++,
-                    name,
-                    email: document.getElementById('profileEmail').value.trim(),
-                    phone: document.getElementById('profilePhone').value.trim(),
-                    style: document.getElementById('profileStyle').value,
-                    location: document.getElementById('profileLocation').value,
-                    chest: document.getElementById('profileChest').value || null,
-                    waist: document.getElementById('profileWaist').value || null
+            // ---- SINGLE LISTENER FOR ALL [data-page] ELEMENTS (prevents double firing) ----
+            document.querySelectorAll('[data-page]').forEach(el => {
+                el.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.dataset.page;
+                    const scroll = this.dataset.scroll || null;
+                    if (page === 'home') {
+                        navigateTo('home');
+                    } else if (pages[page]) {
+                        navigateTo(page, scroll);
+                    }
                 });
-                save();
-                renderProfiles();
-                toast('Profile saved', 'success');
+            });
+
+            // ---- HOME LINK / LOGO ----
+            document.querySelector('.nav-link[href="#hero"]')?.addEventListener('click', function(e) {
+                e.preventDefault();
+                navigateTo('home');
+            });
+            document.getElementById('navLogo').addEventListener('click', function(e) {
+                e.preventDefault();
+                navigateTo('home');
+            });
+
+            // ---- MOBILE MENU ----
+            const mobileBtn = document.getElementById('mobileMenuBtn');
+            const menuOverlay = document.getElementById('mobileMenuOverlay');
+            const closeBtn = document.getElementById('menuCloseBtn');
+
+            mobileBtn.addEventListener('click', function() {
+                menuOverlay.classList.add('active');
+            });
+            closeBtn.addEventListener('click', function() {
+                menuOverlay.classList.remove('active');
+            });
+
+            // ---- TEAM TABS ----
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const directorsGrid = document.getElementById('directorsGrid');
+            const advisorsGrid = document.getElementById('advisorsGrid');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    if (this.dataset.tab === 'directors') {
+                        directorsGrid.classList.remove('hidden');
+                        advisorsGrid.classList.add('hidden');
+                    } else {
+                        directorsGrid.classList.add('hidden');
+                        advisorsGrid.classList.remove('hidden');
+                    }
+                });
+            });
+
+            // ---- WAITLIST FORM ----
+            const waitlistForm = document.getElementById('waitlistForm');
+            const waitlistCount = document.getElementById('waitlistCount');
+
+            waitlistForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('waitlistEmail').value.trim();
+                if (!email || !email.includes('@')) {
+                    alert('Please enter a valid email address.');
+                    return;
+                }
+                const current = parseInt(waitlistCount.textContent.replace(/,/g, ''));
+                const newCount = (current + 1).toLocaleString();
+                waitlistCount.textContent = newCount;
+                alert('You\'re on the waitlist! Welcome to Design Shark.');
                 this.reset();
             });
 
-            document.getElementById('clearProfiles').addEventListener('click', function() {
-                if (!profiles.length) return;
-                if (confirm('Delete all profiles?')) { profiles = [];
-                    save();
-                    renderProfiles();
-                    toast('Profiles cleared', 'error'); }
+            // ---- APPLY FORM ----
+            const applyForm = document.getElementById('applyForm');
+            applyForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('applyName').value.trim();
+                const email = document.getElementById('applyEmail').value.trim();
+                if (!name || !email) {
+                    alert('Please fill in your name and email.');
+                    return;
+                }
+                alert('Application submitted! We\'ll be in touch within 48 hours.');
+                this.reset();
             });
 
-            document.getElementById('copyShareLink').addEventListener('click', function() {
-                const input = document.getElementById('shareLink');
-                input.select();
-                document.execCommand('copy');
-                const conf = document.getElementById('shareConfirmation');
-                conf.classList.remove('hidden');
-                setTimeout(() => conf.classList.add('hidden'), 2000);
+            // ---- SMOOTH SCROLL FOR ANCHOR LINKS (when on home) ----
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#' || href === '#hero') return; // hero handled above
+                    if (!homePage.classList.contains('active')) {
+                        e.preventDefault();
+                        const targetId = href.replace('#', '');
+                        navigateTo('home', targetId);
+                    }
+                });
             });
 
-            // ---- INIT ----
-            renderOrders();
-            renderProfiles();
-            renderMeasurements();
-            renderToken();
-            initDemandChart();
-
-            setTimeout(() => {
-                initAvatar();
-                const p = profiles[0] || { chest: 98, waist: 82, hip: 104, inseam: 78 };
-                document.getElementById('sliderChest').value = p.chest || 98;
-                document.getElementById('sliderWaist').value = p.waist || 82;
-                document.getElementById('sliderHip').value = p.hip || 104;
-                document.getElementById('sliderInseam').value = p.inseam || 78;
-                document.getElementById('valChest').textContent = p.chest || 98;
-                document.getElementById('valWaist').textContent = p.waist || 82;
-                document.getElementById('valHip').textContent = p.hip || 104;
-                document.getElementById('valInseam').textContent = p.inseam || 78;
-                if (avatarInit) buildAvatar(p.chest || 98, p.waist || 82, p.hip || 104, p.inseam || 78);
-            }, 500);
-
-            toast('Design Shark Tools ready', 'success');
+            // ---- INITIAL STATE ----
+            document.querySelector('.nav-link[href="#hero"]')?.classList.add('active');
 
         })();
     </script>
-
 </body>
 </html>
